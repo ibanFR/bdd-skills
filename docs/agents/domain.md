@@ -11,15 +11,13 @@ If any of these files don't exist, **proceed silently**. Don't flag their absenc
 
 ## File structure
 
-This repo is single-context (illustrative layout; the ADR filenames are examples, not this repo's files):
+This repo is single-context:
 
 ```
 /
 ├── GLOSSARY.md
-├── docs/adr/
-│   ├── 0001-event-sourced-orders.md
-│   └── 0002-postgres-for-write-model.md
-└── src/
+└── docs/adr/
+    └── NNNN-kebab-title.md
 ```
 
 ## Use the glossary's vocabulary
