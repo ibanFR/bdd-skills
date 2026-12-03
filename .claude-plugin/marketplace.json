@@ -1,0 +1,16 @@
+{
+  "name": "ibanfr-bdd-skills",
+  "description": "BDD skills for AI coding agents by Iván Fernández",
+  "owner": {
+    "name": "Iván Fernández",
+    "url": "https://github.com/ibanFR"
+  },
+  "plugins": [
+    {
+      "name": "bdd-skills",
+      "source": "./",
+      "description": "BDD skills for AI coding agents: Example Mapping discovery before Gherkin",
+      "version": "0.1.0"
+    }
+  ]
+}
