@@ -39,13 +39,12 @@ Traditional colours: yellow story, blue rules, green examples, red questions.
 
 - **Read the spec from the parent issue**: its problem statement, solution,
   and user stories. Draft rules and examples from those.
-- **Use domain language, not implementation details**: find the story's bounded context in
-  `GLOSSARY-MAP.md`, then use the terms of that context's `GLOSSARY.md`
-  and the root `GLOSSARY.md` verbatim.
+- **Use domain language, not implementation details**: name things as
+  the project's `docs/agents/domain.md` directs.
 - **One rule per distinct condition or decision**: check every rule against [`references/rules.md`](references/rules.md).
 - **Keep examples rough but concrete**: check every example against [`references/examples.md`](references/examples.md).
 - **Treat red cards as progress**: check every red card against [`references/questions.md`](references/questions.md).
-- **Let rules and examples reveal better story slices**: slice by moving whole rules, per 
+- **Let rules and examples reveal better story slices**: slice by moving whole rules, per
   [`references/slicing.md`](references/slicing.md).
 
 ## Reading the Map
