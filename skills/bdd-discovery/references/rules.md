@@ -1,9 +1,8 @@
 # Rules
 
 A rule is an abstract statement that describes a single aspect of
-behaviour, summarising a group of examples. Call them **rules**, even
-when the team says business rules, acceptance criteria, or
-requirements: each of those terms drags its own baggage in.
+behaviour, summarising a group of examples. Label each card **rule**,
+whatever the team calls it.
 
 ## Where rules come from
 
