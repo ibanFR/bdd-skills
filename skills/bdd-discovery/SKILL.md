@@ -39,8 +39,8 @@ Traditional colours: yellow story, blue rules, green examples, red questions.
 
 - **Read the spec from the parent issue**: its problem statement, solution,
   and user stories. Draft rules and examples from those.
-- **Use domain language, not implementation details**: name things as
-  the project's `docs/agents/domain.md` directs.
+- **Use domain language, not implementation details**: read the project's
+  `docs/agents/domain.md` and follow its instructions when naming cards.
 - **One rule per distinct condition or decision**: check every rule against [`references/rules.md`](references/rules.md).
 - **Keep examples rough but concrete**: check every example against [`references/examples.md`](references/examples.md).
 - **Treat red cards as progress**: check every red card against [`references/questions.md`](references/questions.md).
