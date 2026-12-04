@@ -4,7 +4,7 @@ A red card holds a question nobody in the room can answer, or an
 assumption the team is proceeding on. Capture it and move on.
 
 Red cards are progress: they turn unknown unknowns into known unknowns,
-so a scenario with no agreed outcome becomes a visible, nameable gap
+so an example with no agreed outcome becomes a visible, nameable gap
 instead of a mid-sprint surprise. A visibly parked question also stops
 the discussion going in circles.
 

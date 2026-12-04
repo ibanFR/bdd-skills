@@ -12,7 +12,7 @@ Check every example you suggest or review against all five:
   belongs to formulation, after the session, so the conversation
   happens before anything is formalised.
 - **Titled**: name it like a *Friends* episode, "The One Where the
-  Order has been Picked Up Already". A titled card can be referred to
+  Courier Already Has It". A titled card can be referred to
   for the rest of the session without being re-read.
 - **Focused on one rule**: it will inevitably *use* other rules, but
   its phrasing puts one rule under the spotlight. A successful address

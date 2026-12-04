@@ -1,7 +1,7 @@
 # Rules
 
-A rule is an abstract statement that describes a single aspect of
-behaviour, summarising a group of examples. Label each card **rule**,
+A rule states one aspect of the story's behaviour in general terms;
+the examples under it are its concrete cases. Label each card **rule**,
 whatever the team calls it.
 
 ## Where rules come from
@@ -18,7 +18,7 @@ Both directions are legitimate:
 Check every rule you suggest or review against all four:
 
 - **Atomic**: one rule per distinct condition or decision the story
-  implies. Two conditions joined by "and" are two rules.
+  implies. A rule that bundles two independent decisions is two rules.
 - **Abstract**: "Address changes are allowed before pickup" is a rule;
   "Peter changes his address at 18:04" is an example.
 - **Implementation-free**: describe behaviour as if a person handled it

@@ -24,7 +24,7 @@ Cards:
 - **Questions**: unknowns, assumptions, missing decisions, or research.
 - **New stories**: behaviour discovered but sliced out of scope.
 
-Traditional colours: yellow story, blue rules, green examples, red questions.
+Traditional colours: yellow story and new stories, blue rules, green examples, red questions.
 
 ## How to Run It
 
