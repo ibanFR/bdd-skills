@@ -37,7 +37,12 @@ automation in depth.
 ## Credits
 
 Example Mapping was created by Matt Wynne and is documented by
-[Cucumber](https://cucumber.io/docs/bdd/example-mapping/). See [NOTICE](NOTICE).
+[Cucumber](https://cucumber.io/docs/bdd/example-mapping/). The `bdd-discovery` skill draws on:
+
+- Matt Wynne, "Introducing Example Mapping", Cucumber blog, 2015.
+- Gáspár Nagy and Seb Rose, *The BDD Books: Discovery*, chapters 2 and 3.
+
+See [NOTICE](NOTICE).
 
 ## License
 

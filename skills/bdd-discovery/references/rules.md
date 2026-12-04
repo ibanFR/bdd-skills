@@ -26,8 +26,3 @@ Check every rule you suggest or review against all four:
   a table, endpoint, or screen widget fails.
 - **Adds a boundary**: it says something the story title does not
   already imply. A restated story is not earning its card.
-
-## Source
-
-- Matt Wynne, "Introducing Example Mapping", Cucumber blog, 2015.
-- Nagy & Rose, *The BDD Books: Discovery*, ch. 2.

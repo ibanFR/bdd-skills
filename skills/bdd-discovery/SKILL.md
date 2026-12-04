@@ -63,7 +63,3 @@ Move to formulation (writing Gherkin) when:
 - Risky or unclear rules have concrete examples.
 - Open questions are captured and owned.
 - Out-of-scope behaviour is sliced away.
-
-## Source
-
-- Cucumber: “Example Mapping” (cucumber.io/docs/bdd/example-mapping/)

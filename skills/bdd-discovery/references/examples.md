@@ -26,8 +26,3 @@ Check every example you suggest or review against all five:
   the edge case nobody considered ("what if the order is picked up
   while the customer is typing the new address?"). Edge cases that
   change the design earn their card.
-
-## Source
-
-- Matt Wynne, "Introducing Example Mapping", Cucumber blog, 2015.
-- Nagy & Rose, *The BDD Books: Discovery*, ch. 3.

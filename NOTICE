@@ -15,9 +15,17 @@ licensing details.
 ------------------
 - The `bdd-discovery` skill describes Example Mapping, a technique created by Matt Wynne and documented by
   Cucumber: https://cucumber.io/docs/bdd/example-mapping/
-- No text from that page is reproduced; the skill links to it as its source.
+- Matt Wynne, "Introducing Example Mapping", Cucumber blog, 2015:
+  https://cucumber.io/blog/bdd/example-mapping-introduction/
+- No text from these sources is reproduced.
 
-3. Additional Notes
+3. The BDD Books
+----------------
+- The `bdd-discovery` skill draws on Gáspár Nagy and Seb Rose, The BDD Books: Discovery, chapters 2 and 3:
+  https://leanpub.com/bddbooks-discovery
+- No text from the book is reproduced.
+
+4. Additional Notes
 -------------------
 - If you use or redistribute this repository, please retain this NOTICE file and the LICENSE file.
 

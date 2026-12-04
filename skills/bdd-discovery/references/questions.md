@@ -24,8 +24,3 @@ against these; it does at least one:
 After parking a hard question, ask "is there a temporary workaround?"
 and capture the answer as an example. Parking a question keeps the
 behaviour on the table.
-
-## Source
-
-- Matt Wynne, "Introducing Example Mapping", Cucumber blog, 2015.
-- Nagy & Rose, *The BDD Books: Discovery*, ch. 2.
