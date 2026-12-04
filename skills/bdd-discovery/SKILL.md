@@ -37,8 +37,9 @@ Traditional colours: yellow story, blue rules, green examples, red questions.
 
 ## Discovery Habits
 
-- **Read the spec from the parent issue**: its problem statement, solution,
-  and user stories. Draft rules and examples from those.
+- **Start from the spec**: the parent issue's problem statement, solution,
+  and user stories, or the story as given if there is none. Draft rules
+  and examples from those.
 - **Use domain language, not implementation details**: use the glossary's
   vocabulary from the project's `domain.md`, or the stakeholders' words
   if there is none.
