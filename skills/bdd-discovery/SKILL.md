@@ -37,10 +37,9 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
 
 ## Discovery Habits
 
-- **Start from the spec**: if the project has an issue-tracker config
-  (`docs/agents/issue-tracker.md`, written by `/setup-matt-pocock-skills`),
-  fetch the story's issue through it; otherwise use the story as given.
-  Draft rules and examples from the spec.
+- **Start from the spec**: the parent issue's problem statement, solution,
+  and user stories, or the story as given if there is none. Draft rules
+  and examples from the spec.
 - **Use domain language, not implementation details**: the project
   glossary's terms, else the stakeholders' words.
 - **One rule per distinct condition or decision**: check every rule against [`references/rules.md`](references/rules.md).
