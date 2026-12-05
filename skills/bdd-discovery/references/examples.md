@@ -6,7 +6,7 @@ is no required template.
 
 ## What a good example looks like
 
-Check every example you suggest or review against all five:
+Check every example you suggest or review against all six:
 
 - **Plain language**: written in the team's own words. Given/When/Then
   belongs to formulation, after the session, so the conversation
@@ -14,6 +14,8 @@ Check every example you suggest or review against all five:
 - **Titled**: name it like a *Friends* episode, "The One Where the
   Courier Already Has It". A titled card can be referred to
   for the rest of the session without being re-read.
+- **Told in steps**: two to four short ones: the situation, what the
+  actor does with concrete values, and the outcome.
 - **Focused on one rule**: it will inevitably *use* other rules, but
   its phrasing puts one rule under the spotlight. A successful address
   change uses a valid address, yet is written to direct attention to
