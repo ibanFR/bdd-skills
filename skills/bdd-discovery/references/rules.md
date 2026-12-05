@@ -1,0 +1,28 @@
+# Rules
+
+A rule states one aspect of the story's behaviour in general terms;
+the examples under it are its concrete cases. Label each card **rule**,
+whatever the team calls it.
+
+## Where rules come from
+
+Both directions are legitimate:
+
+- **Story arrives with rules** (acceptance criteria, a spec): walk each
+  rule and invent examples that test whether it is stated correctly.
+- **Story is vague**: invent examples of typical behaviour first, then
+  name the rules that govern them.
+
+## What a good rule looks like
+
+Check every rule you suggest or review against all four:
+
+- **Atomic**: one rule per distinct condition or decision the story
+  implies. A rule that bundles two independent decisions is two rules.
+- **Abstract**: "Address changes are allowed before pickup" is a rule;
+  "Peter changes his address at 18:04" is an example.
+- **Implementation-free**: describe behaviour as if a person handled it
+  manually, so the rule survives a rewrite of the system. A rule naming
+  a table, endpoint, or screen widget fails.
+- **Adds a boundary**: it says something the story title does not
+  already imply. A restated story is not earning its card.
