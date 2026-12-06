@@ -17,5 +17,6 @@ Check every rule you suggest or review against every check below:
 - **Implementation-free**: describe behaviour as if a person handled it
   manually, so the rule survives a rewrite of the system. A rule naming
   a table, endpoint, or screen widget fails.
-- **Adds a boundary**: it says something the story title does not
-  already imply. A restated story is not earning its card.
+- **Scopes the story**: it draws a line the story title leaves open.
+  The rules together say what the story includes; a restated story
+  draws no line and is not earning its card.
