@@ -8,8 +8,8 @@ whatever the team calls it.
 
 Check every rule you suggest or review against every check below:
 
-- **Declarative**: one plain sentence in the present tense. "An address
-  outside the restaurant's delivery range is rejected" is declarative.
+- **Declarative**: one plain sentence in the present tense, such as "An
+  address outside the restaurant's delivery range is rejected".
 - **Atomic**: one rule per distinct condition or decision the story
   implies. A rule that bundles two independent decisions is two rules.
 - **Abstract**: "Address changes are allowed before pickup" is a rule;
