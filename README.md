@@ -29,11 +29,11 @@ git clone https://github.com/ibanFR/bdd-skills.git
 cp -R bdd-skills/skills/bdd-discovery ~/.claude/skills/
 ```
 
-### Optional: read specs from GitHub issues
+### Optional: set up an issue tracker
 
 Run `/setup-matt-pocock-skills` from [mattpocock/skills](https://github.com/mattpocock/skills) in your project and
-choose GitHub as the issue tracker. `bdd-discovery` then fetches a story's spec from its GitHub issue. Without it, the
-skill works from the story as you give it.
+choose GitHub as the issue tracker. Your agent can then read a story's spec from its GitHub issue before
+`bdd-discovery` runs. Otherwise, give the skill the story yourself.
 
 ## Learn more about BDD
 
