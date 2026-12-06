@@ -9,8 +9,7 @@
     {
       "name": "bdd-skills",
       "source": "./skills",
-      "description": "BDD skills for AI coding agents: Example Mapping discovery before Gherkin",
-      "version": "0.1.0"
+      "description": "BDD skills for AI coding agents: Example Mapping discovery before Gherkin"
     }
   ]
 }
