@@ -4,15 +4,6 @@ A rule states one aspect of the story's behaviour in general terms;
 the examples under it are its concrete cases. Label each card **rule**,
 whatever the team calls it.
 
-## Where rules come from
-
-Both directions are legitimate:
-
-- **Story arrives with rules** (acceptance criteria, a spec): walk each
-  rule and invent examples that test whether it is stated correctly.
-- **Story is vague**: invent examples of typical behaviour first, then
-  name the rules that govern them.
-
 ## What a good rule looks like
 
 Check every rule you suggest or review against all four:

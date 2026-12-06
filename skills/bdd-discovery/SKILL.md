@@ -30,7 +30,8 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
 
 1. Read the spec (the parent issue's problem statement, solution and
    user stories, else the story's own) and draft rules from it.
-2. Ask for concrete examples for each rule.
+2. Walk each rule and invent concrete examples that test whether it is
+   stated correctly.
 3. Put each example under the rule it illustrates.
 4. Capture uncertainty as questions; do not solve everything in the room.
 5. Capture tangents or large discoveries as new stories.
