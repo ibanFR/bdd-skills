@@ -28,7 +28,8 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
 
 ## How to Run It
 
-1. Start with the story and the rules people already know.
+1. Read the spec (the parent issue's problem statement, solution and
+   user stories, else the story's own) and draft rules from it.
 2. Ask for concrete examples for each rule.
 3. Put each example under the rule it illustrates.
 4. Capture uncertainty as questions; do not solve everything in the room.
@@ -37,9 +38,6 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
 
 ## Discovery Habits
 
-- **Read the spec**: the parent issue's problem statement, solution and
-  user stories, or the story's own when it has no parent issue. Draft
-  rules and examples from it.
 - **Use domain language, not implementation details**: the project
   glossary's terms, else the stakeholders' words.
 - **One rule per distinct condition or decision**: check every rule against [`references/rules.md`](references/rules.md).
