@@ -105,3 +105,9 @@
   padding-top: 1rem;
   border-top: 1px solid #e5e7eb;
 }
+
+// just-the-docs draws its own bullet before every list item in page content;
+// post lists are not bulleted.
+.post-list > li::before {
+  content: none;
+}
