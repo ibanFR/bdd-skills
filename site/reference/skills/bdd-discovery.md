@@ -24,8 +24,8 @@ another story. The skill runs that conversation as
 
 ## When to use it
 
-- Before writing or refining Gherkin for a story.
-- When a ticket's acceptance criteria describe implementation and you want the business rules back.
+- Before writing Gherkin for a story.
+- When a story's description lists what to build and you want the rules behind it back.
 - When a story feels too big, or nobody agrees what done means.
 
 Don't use it to write scenarios. That is [formulation]({{ site.baseurl }}/reference/glossary/#formulation), the step

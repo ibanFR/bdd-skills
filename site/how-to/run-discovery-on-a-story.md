@@ -53,7 +53,7 @@ If it passes, move on to writing Gherkin. If it doesn't, resolve the owned quest
 
 ## Fit it into an issue workflow
 
-If you plan work with [mattpocock/skills](https://github.com/mattpocock/skills), run discovery on each ticket that
-`/to-tickets` produces. Ask `/to-tickets` to label tickets `needs-triage`, and relabel a ticket `ready-for-agent`
-only once it passes Ready for formulation. The
+If you plan work with [mattpocock/skills](https://github.com/mattpocock/skills), run discovery on each issue that
+`/to-tickets` produces. Ask `/to-tickets` to label issues `needs-triage`, and relabel an issue `ready-for-agent`
+only once its story is ready for formulation. The
 [README]({{ site.repository }}#optional-pair-with-mattpocockskills) lists the full workflow.

@@ -19,18 +19,18 @@ Gherkin scenarios; and automation, where the scenarios drive the code.
 
 A Gherkin scenario is precise. Precision written before agreement hides the disagreement instead of resolving it:
 the scenario reads well, the build goes green, and the product owner discovers later that the rule was wrong. A
-coding agent makes this worse, because it writes fluent scenarios from any ticket in seconds, whether or not anybody
-has decided what the ticket means.
+coding agent makes this worse, because it writes fluent scenarios from any story in seconds, whether or not anybody
+has decided what the story means.
 
 Discovery puts the conversation first. [Rules]({{ site.baseurl }}/reference/glossary/#rule) name the behaviour,
 [examples]({{ site.baseurl }}/reference/glossary/#example) test whether each rule is stated correctly, and
 [questions]({{ site.baseurl }}/reference/glossary/#question) make the unknowns visible instead of letting someone
 guess. Formulation then turns agreed examples into scenarios with little left to argue about.
 
-## Acceptance criteria often describe the solution
+## Stories often describe the solution
 
-Tickets written from a spec tend to list what to build: fields, endpoints, screens. Discovery turns those back into
-the business rules they serve, so the scenarios describe behaviour your stakeholders recognise, and stay true when
+Stories written from a spec tend to list what to build: fields, endpoints, screens. Discovery turns those back into
+the rules they serve, so the scenarios describe behaviour your stakeholders recognise, and stay true when
 the implementation changes.
 
 ## A map shows when a story is too big

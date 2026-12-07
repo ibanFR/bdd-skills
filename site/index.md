@@ -19,7 +19,7 @@ any agent that reads skills.
 
 | Skill | Use it |
 |---|---|
-| [bdd-discovery]({{ site.baseurl }}/reference/skills/bdd-discovery/) | Before writing Gherkin, to explore a story's rules, examples, questions, scope and readiness with Example Mapping |
+| [bdd-discovery]({{ site.baseurl }}/reference/skills/bdd-discovery/) | Before writing Gherkin, to explore a story's rules, examples, questions and scope with Example Mapping, until it is ready for formulation |
 
 ## Where to go next
 

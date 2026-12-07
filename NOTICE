@@ -25,7 +25,14 @@ licensing details.
   https://leanpub.com/bddbooks-discovery
 - No text from the book is reproduced.
 
-4. Additional Notes
+4. Just the Docs
+----------------
+- `site/_includes/components/footer.html` is a modified copy of the Just the Docs 0.12.0 theme's footer:
+  https://github.com/just-the-docs/just-the-docs
+- Copyright (c) 2016 Patrick Marsceill
+- License: MIT
+
+5. Additional Notes
 -------------------
 - If you use or redistribute this repository, please retain this NOTICE file and the LICENSE file.
 

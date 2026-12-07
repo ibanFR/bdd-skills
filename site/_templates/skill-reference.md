@@ -8,7 +8,7 @@ nav_order: <next number, below the Glossary's 100>
 {%- comment -%}
   Template for a skill reference page. Copy it to reference/skills/<skill-name>.md and fill every section in this
   order, so readers find things in the same place on every skill page. Write for the people choosing and running the
-  skill, not for the agent. Drop "Readiness checklist" only when the skill has none. Jekyll does not build this
+  skill, not for the agent. Drop the checklist section only when the skill has none. Jekyll does not build this
   folder.
 {%- endcomment -%}
 
@@ -39,11 +39,11 @@ nav_order: <next number, below the Glossary's 100>
 
 ## Cards it produces
 
-| Card | Holds |
-|---|---|
-| <Card> | <What it holds> |
+| Card | Colour | Holds |
+|---|---|---|
+| <Card> | <Card colour> | <What it holds> |
 
-## <Readiness checklist name>
+## <Checklist name, as the glossary defines it, e.g. Ready for formulation>
 
 - <Check.>
 
