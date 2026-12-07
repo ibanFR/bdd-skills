@@ -29,11 +29,21 @@ git clone https://github.com/ibanFR/bdd-skills.git
 cp -R bdd-skills/skills/bdd-discovery ~/.claude/skills/
 ```
 
-## Optional: read specs from GitHub issues
+## Optional: pair with mattpocock/skills
 
-The skills don't need this. It lets your agent read a story's spec from its GitHub issue before `bdd-discovery` runs.
-Run `/setup-matt-pocock-skills` from [mattpocock/skills](https://github.com/mattpocock/skills) in your project and
-choose GitHub as the issue tracker. Without this setup, give the skill the story yourself.
+`bdd-discovery` works on its own from the story you give it. It works better at the end of this workflow from
+[mattpocock/skills](https://github.com/mattpocock/skills):
+
+1. [`/setup-matt-pocock-skills`](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md):
+   choose GitHub as the issue tracker, so your agent can read specs and tickets from GitHub issues.
+2. [`/grill-with-docs`](https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md):
+   sharpen the plan and write the glossary whose terms `bdd-discovery` uses on its cards.
+3. [`/to-spec`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md):
+   publish the spec that `bdd-discovery` reads first: problem statement, solution and user stories.
+4. [`/to-tickets`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md):
+   break the spec into tickets.
+5. `bdd-discovery` on each ticket: turn its acceptance criteria, which often describe implementation, back into
+   business rules and examples.
 
 ## Learn more about BDD
 
