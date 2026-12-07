@@ -46,6 +46,14 @@ nav_order: <next number, below the Glossary's 100>
 |---|---|---|
 | <Card> | <Card colour> | <What it holds> |
 
+### Checks per card
+
+<Optional: the checks the skill's references apply to each card, and when a card passes.>
+
+## Reading the map
+
+<Optional: the signals the skill reads from the finished output, and what each suggests.>
+
 ## <Checklist name, as the glossary defines it, e.g. Ready for formulation>
 
 - <Check.>
