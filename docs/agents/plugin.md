@@ -1,0 +1,10 @@
+# Plugin
+
+`skills/` is the plugin root and the only folder that ships: one folder per skill, each a `SKILL.md` plus the
+references it loads on demand.
+
+## Licence and credits
+
+- `skills/LICENSE` copies the root `LICENSE`.
+- `skills/NOTICE` is the root `NOTICE` reworded for the plugin. Credits for anything under `skills/` go in both.
+  Credits for files that don't ship, such as the site's, go only in the root `NOTICE`.
