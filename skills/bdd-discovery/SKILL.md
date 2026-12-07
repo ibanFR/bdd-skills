@@ -24,28 +24,28 @@ Cards:
 - **Questions**: unknowns, assumptions, missing decisions, or research.
 - **New stories**: behaviour discovered but sliced out of scope.
 
-Traditional colours: yellow story, blue rules, green examples, red questions.
+Traditional colours: yellow story and new stories, blue rules, green examples, red questions.
 
 ## How to Run It
 
-1. Start with the story and the rules people already know.
-2. Ask for concrete examples for each rule.
+1. Read the spec (the parent issue's problem statement, solution and
+   user stories, else the story's own) and draft rules from it.
+2. Walk each rule and invent concrete examples that test whether it is
+   stated correctly.
 3. Put each example under the rule it illustrates.
 4. Capture uncertainty as questions; do not solve everything in the room.
 5. Capture tangents or large discoveries as new stories.
-6. Stop when the story is clear enough to pull, or the time-box expires.
+6. Check every rule, example and question against its reference; done
+   when no card fails a check.
 
 ## Discovery Habits
 
-- **Read the spec from the parent issue**: its problem statement, solution,
-  and user stories. Draft rules and examples from those.
-- **Use domain language, not implementation details**: find the story's bounded context in
-  `GLOSSARY-MAP.md`, then use the terms of that context's `GLOSSARY.md`
-  and the root `GLOSSARY.md` verbatim.
+- **Use domain language, not implementation details**: the project
+  glossary's terms, else the stakeholders' words.
 - **One rule per distinct condition or decision**: check every rule against [`references/rules.md`](references/rules.md).
 - **Keep examples rough but concrete**: check every example against [`references/examples.md`](references/examples.md).
 - **Treat red cards as progress**: check every red card against [`references/questions.md`](references/questions.md).
-- **Let rules and examples reveal better story slices**: slice by moving whole rules, per 
+- **Let rules and examples reveal better story slices**: slice by moving whole rules, per
   [`references/slicing.md`](references/slicing.md).
 
 ## Reading the Map
@@ -64,7 +64,3 @@ Move to formulation (writing Gherkin) when:
 - Risky or unclear rules have concrete examples.
 - Open questions are captured and owned.
 - Out-of-scope behaviour is sliced away.
-
-## Source
-
-- Cucumber: “Example Mapping” (cucumber.io/docs/bdd/example-mapping/)

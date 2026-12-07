@@ -4,7 +4,7 @@ A red card holds a question nobody in the room can answer, or an
 assumption the team is proceeding on. Capture it and move on.
 
 Red cards are progress: they turn unknown unknowns into known unknowns,
-so a scenario with no agreed outcome becomes a visible, nameable gap
+so an example with no agreed outcome becomes a visible, nameable gap
 instead of a mid-sprint surprise. A visibly parked question also stops
 the discussion going in circles.
 
@@ -22,10 +22,5 @@ against these; it does at least one:
 ## Follow with a workaround
 
 After parking a hard question, ask "is there a temporary workaround?"
-and capture the answer as an example. Parking a question keeps the
-behaviour on the table.
-
-## Source
-
-- Matt Wynne, "Introducing Example Mapping", Cucumber blog, 2015.
-- Nagy & Rose, *The BDD Books: Discovery*, ch. 2.
+and capture the answer as an example. Capturing a workaround keeps the
+behaviour on the table while the question is parked.

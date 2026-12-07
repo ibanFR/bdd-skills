@@ -8,9 +8,7 @@
   "plugins": [
     {
       "name": "bdd-skills",
-      "source": "./",
-      "description": "BDD skills for AI coding agents: Example Mapping discovery before Gherkin",
-      "version": "0.1.0"
+      "source": "./skills"
     }
   ]
 }
