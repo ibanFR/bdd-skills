@@ -22,8 +22,8 @@ A time-boxed discovery technique that lays out one story's rules, examples and q
 The product, development and testing perspectives that take part in discovery together.
 
 **Ready for formulation**:
-The state of a story whose problem is agreed, key rules have examples, questions are owned and out-of-scope
-behaviour has moved to new stories.
+The state of a story whose problem is agreed, key rules are visible, risky or unclear rules have concrete
+examples, open questions are captured and owned, and out-of-scope behaviour is sliced away to new stories.
 _Avoid_: Definition of Ready, ready to pull, readiness
 
 ### Example Mapping
