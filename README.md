@@ -42,8 +42,8 @@ cp -R bdd-skills/skills/bdd-discovery ~/.claude/skills/
    publish the spec that `bdd-discovery` reads first: problem statement, solution and user stories.
 4. [`/to-tickets`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md):
    break the spec into tickets.
-5. `bdd-discovery` on each ticket: turn its acceptance criteria, which often describe implementation, back into
-   business rules and examples.
+5. `/bdd-skills:bdd-discovery` (or `/bdd-discovery` for a manual copy) on each ticket:
+   turn its acceptance criteria, which often describe implementation, back into business rules and examples.
 
 ## Learn more about BDD
 
