@@ -45,7 +45,8 @@ cp -R bdd-skills/skills/bdd-discovery ~/.claude/skills/
    picks a ticket up before discovery has run on it.
 5. `/bdd-skills:bdd-discovery` (or `/bdd-discovery` for a manual copy) on each ticket:
    turn its acceptance criteria, which often describe implementation, back into business rules and examples.
-   Then relabel the ticket `ready-for-agent`.
+   Once the ticket passes the skill's
+   [Ready for Formulation?](skills/bdd-discovery/SKILL.md#ready-for-formulation) check, relabel it `ready-for-agent`.
 
 ## Learn more about BDD
 
