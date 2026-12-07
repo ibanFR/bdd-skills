@@ -10,5 +10,5 @@
   "repository": "https://github.com/ibanFR/bdd-skills",
   "license": "MIT",
   "keywords": ["bdd", "example-mapping", "cucumber", "gherkin"],
-  "skills": "./skills/"
+  "skills": "./"
 }

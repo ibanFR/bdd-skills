@@ -1,0 +1,32 @@
+NOTICE
+======
+
+This plugin contains agent skills licensed under the MIT License. Please see below for attribution and
+licensing details.
+
+1. Skills
+---------
+- Copyright (c) 2026 Iván Fernández
+- License: MIT
+- Location: All files in this plugin
+- License file: LICENSE
+
+2. Example Mapping
+------------------
+- The `bdd-discovery` skill describes Example Mapping, a technique created by Matt Wynne and documented by
+  Cucumber: https://cucumber.io/docs/bdd/example-mapping/
+- Matt Wynne, "Introducing Example Mapping", Cucumber blog, 2015:
+  https://cucumber.io/blog/bdd/example-mapping-introduction/
+- No text from these sources is reproduced.
+
+3. The BDD Books
+----------------
+- The `bdd-discovery` skill draws on Gáspár Nagy and Seb Rose, The BDD Books: Discovery, chapters 2 and 3:
+  https://leanpub.com/bddbooks-discovery
+- No text from the book is reproduced.
+
+4. Additional Notes
+-------------------
+- If you use or redistribute this plugin or its skills, please retain this NOTICE file and the LICENSE file.
+
+For more information, see the LICENSE file.
