@@ -1,14 +1,14 @@
 NOTICE
 ======
 
-This repository contains agent skills licensed under the MIT License. Please see below for attribution and
+This plugin contains agent skills licensed under the MIT License. Please see below for attribution and
 licensing details.
 
 1. Skills
 ---------
 - Copyright (c) 2026 Iván Fernández
 - License: MIT
-- Location: All files in this repository
+- Location: All files in this plugin
 - License file: LICENSE
 
 2. Example Mapping
@@ -27,6 +27,6 @@ licensing details.
 
 4. Additional Notes
 -------------------
-- If you use or redistribute this repository, please retain this NOTICE file and the LICENSE file.
+- If you use or redistribute this plugin or its skills, please retain this NOTICE file and the LICENSE file.
 
-For more information, see the README.md and the LICENSE file.
+For more information, see the LICENSE file.
