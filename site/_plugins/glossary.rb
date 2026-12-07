@@ -66,9 +66,18 @@ module Glossary
       path = File.expand_path(GLOSSARY_FILE, site.source)
       terms = Glossary.parse_group(File.read(path), @group)
 
-      # Ids already taken on the page by its Markdown headings.
-      page_content = context.registers[:page]&.[]("content").to_s
-      used = page_content.lines.filter_map { |line| line[/\A#+\s+(.+)/, 1] }.map { |heading| Glossary.slug(heading) }.to_set
+      # Ids already taken on the page: its Markdown headings (outside fenced code,
+      # explicit {#id} wins) and the terms of earlier glossary tags on the page.
+      used = context.registers[:glossary_ids] ||= begin
+        in_fence = false
+        context.registers[:page]&.[]("content").to_s.lines.filter_map do |line|
+          in_fence = !in_fence if line.match?(/\A\s*(```|~~~)/)
+          heading = line[/\A#+\s+(.+)/, 1] unless in_fence
+          next unless heading
+
+          heading[/\{#([^}\s]+)\}\s*\z/, 1] || Glossary.slug(heading.sub(/\s*\{[^}]*\}\s*\z/, ""))
+        end.to_set
+      end
 
       items = terms.map do |term|
         id = Glossary.slug(term.name)
