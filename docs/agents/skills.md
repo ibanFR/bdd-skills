@@ -1,4 +1,4 @@
-# Plugin
+# Skills
 
 `skills/` is the plugin root and the only folder that ships: one folder per skill, each a `SKILL.md` plus the
 references it loads on demand.

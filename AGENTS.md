@@ -4,7 +4,7 @@ Behaviour-Driven Development skills for AI coding agents, packaged as a Claude C
 
 ## Before you edit
 
-- **Plugin**: editing `skills/`, `LICENSE` or `NOTICE`? Read [docs/agents/plugin.md](docs/agents/plugin.md).
+- **Skills**: editing `skills/`, `LICENSE` or `NOTICE`? Read [docs/agents/skills.md](docs/agents/skills.md).
 - **Site**: editing `site/` or `GLOSSARY.md`? Read [docs/agents/site.md](docs/agents/site.md).
 
 ## Agent skills
