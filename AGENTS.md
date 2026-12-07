@@ -6,6 +6,10 @@ Behaviour-Driven Development skills for AI coding agents, packaged as a Claude C
 it loads on demand. `skills/LICENSE` copies the root `LICENSE`. `skills/NOTICE` is the root `NOTICE`
 reworded for the plugin; edit their credits together.
 
+`site/` is the documentation site for people using the skills: Jekyll with the just-the-docs theme, deployed to
+GitHub Pages by `.github/workflows/pages.yml`. Its Glossary page renders `GLOSSARY.md`, so edit terms there, not in
+the site. Skill reference pages follow `site/_templates/skill-reference.md`. Preview with `./site/start_local_server.sh`.
+
 ## Agent skills
 
 ### Issue tracker

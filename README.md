@@ -11,23 +11,20 @@ Behaviour-Driven Development skills for AI coding agents. Each skill is a folder
 
 ## Install
 
-### Claude Code plugin
+In Claude Code:
 
 ```text
 /plugin marketplace add ibanFR/bdd-skills
 /plugin install bdd-skills@ibanfr-bdd-skills
 ```
 
-The skills are then available as `/bdd-skills:<skill>`, for example `/bdd-skills:bdd-discovery`.
+To copy a skill folder by hand for other agents, see
+[Install the skills](https://ibanfr.github.io/bdd-skills/how-to/install-the-skills/).
 
-### Manual copy
+## Documentation
 
-Copy a skill folder into your agent's skills directory. For Claude Code:
-
-```bash
-git clone https://github.com/ibanFR/bdd-skills.git
-cp -R bdd-skills/skills/bdd-discovery ~/.claude/skills/
-```
+The [BDD Skills site](https://ibanfr.github.io/bdd-skills/) explains when to reach for each skill, what it reads from
+your project, what it produces, and what its words mean in the [Glossary](https://ibanfr.github.io/bdd-skills/reference/glossary/).
 
 ## Optional: pair with mattpocock/skills
 
