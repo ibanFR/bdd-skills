@@ -41,9 +41,11 @@ cp -R bdd-skills/skills/bdd-discovery ~/.claude/skills/
 3. [`/to-spec`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md):
    publish the spec that `bdd-discovery` reads first: problem statement, solution and user stories.
 4. [`/to-tickets`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md):
-   break the spec into tickets.
+   break the spec into tickets. Ask it to label them `needs-triage` instead of `ready-for-agent`, so no agent
+   picks a ticket up before discovery has run on it.
 5. `/bdd-skills:bdd-discovery` (or `/bdd-discovery` for a manual copy) on each ticket:
    turn its acceptance criteria, which often describe implementation, back into business rules and examples.
+   Then relabel the ticket `ready-for-agent`.
 
 ## Learn more about BDD
 
