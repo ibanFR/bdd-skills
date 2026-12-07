@@ -19,8 +19,10 @@ Explore a story's behaviour with Example Mapping before anyone writes Gherkin.
 [Discovery]({{ site.baseurl }}/reference/glossary/#discovery) builds shared understanding of one story: the rules it
 follows, concrete examples of each rule, the questions nobody can answer yet, and the behaviour that belongs in
 another story. The skill runs that conversation as
-[Example Mapping]({{ site.baseurl }}/reference/glossary/#example-mapping), with your agent drafting cards and the
-[Three Amigos]({{ site.baseurl }}/reference/glossary/#three-amigos) checking them.
+[Example Mapping]({{ site.baseurl }}/reference/glossary/#example-mapping): your agent drafts the first rules from the spec,
+and the [Three Amigos]({{ site.baseurl }}/reference/glossary/#three-amigos) (product, development and testing) map the story
+together. To run it, see [Run discovery on a story]({{ site.baseurl }}/how-to/run-discovery-on-a-story/). For why it comes
+first, see [Why discovery comes before formulation]({{ site.baseurl }}/explanation/why-discovery-comes-before-formulation/).
 
 ## When to use it
 
@@ -29,14 +31,14 @@ another story. The skill runs that conversation as
 - When a story feels too big, or nobody agrees what done means.
 
 Don't use it to write scenarios. That is [formulation]({{ site.baseurl }}/reference/glossary/#formulation), the step
-after.
+after, and it starts once the story is [ready for formulation](#ready-for-formulation).
 
 ## What it reads
 
 | Input | Where it comes from |
 |---|---|
 | Spec | The parent issue's problem statement, solution and user stories; else the story's own description |
-| Glossary | `GLOSSARY.md` at your repository root, if present; else your stakeholders' words |
+| Glossary | Your project's glossary, if it has one; else your stakeholders' words. See [Prepare the inputs]({{ site.baseurl }}/how-to/run-discovery-on-a-story/#prepare-the-inputs) |
 
 ## Cards it produces
 
@@ -45,12 +47,14 @@ after.
 | [Story]({{ site.baseurl }}/reference/glossary/#story) | Yellow | The work under discussion |
 | [Rule]({{ site.baseurl }}/reference/glossary/#rule) | Blue | One aspect of the story's behaviour |
 | [Example]({{ site.baseurl }}/reference/glossary/#example) | Green | One concrete situation illustrating one rule, including [counter-examples]({{ site.baseurl }}/reference/glossary/#counter-example) |
-| [Question]({{ site.baseurl }}/reference/glossary/#question) | Red | An unknown or missing decision, parked for an owner, or an [assumption]({{ site.baseurl }}/reference/glossary/#assumption) to confirm |
+| [Question]({{ site.baseurl }}/reference/glossary/#question) | Red | An unknown, missing decision, contradiction or research task that nobody in the session can settle, parked for an owner |
+| [Assumption]({{ site.baseurl }}/reference/glossary/#assumption) | Red | A question the team proceeds on as if answered, kept visible until someone confirms it |
 | [New story]({{ site.baseurl }}/reference/glossary/#new-story) | Yellow | Behaviour moved out of scope, with its whole rules and examples |
 
 ## Ready for formulation
 
-A story is [ready for formulation]({{ site.baseurl }}/reference/glossary/#ready-for-formulation) when:
+A story is [ready for formulation]({{ site.baseurl }}/reference/glossary/#ready-for-formulation) when it passes the skill's
+checklist:
 
 - The team agrees what problem the story solves.
 - Key rules are visible.

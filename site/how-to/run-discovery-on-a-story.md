@@ -20,8 +20,9 @@ The [bdd-discovery]({{ site.baseurl }}/reference/skills/bdd-discovery/) skill re
 
 - **The spec**: the parent issue's problem statement, solution and user stories. Without a parent issue it reads
   the story's own description. Have the story in your issue tracker, or paste it into the conversation.
-- **Your glossary**: a `GLOSSARY.md` at your repository root, if you have one. The skill writes its cards with the
-  glossary's terms. Without one it uses the words your stakeholders use.
+- **Your glossary**: your project's glossary of domain terms, if you have one, such as a `GLOSSARY.md` at the
+  repository root. The skill writes its cards with the glossary's terms. Without one it uses the words your
+  stakeholders use.
 
 ## Run the skill
 

@@ -8,8 +8,9 @@ nav_order: <next number, below the Glossary's 100>
 {%- comment -%}
   Template for a skill reference page. Copy it to reference/skills/<skill-name>.md and fill every section in this
   order, so readers find things in the same place on every skill page. Write for the people choosing and running the
-  skill, not for the agent. Drop the checklist section only when the skill has none. Jekyll does not build this
-  folder.
+  skill, not for the agent. Every fact must match the skill's SKILL.md: copy the checklist bullets verbatim from it,
+  and name only inputs the skill itself names. Drop the checklist section only when the skill has none. Jekyll does
+  not build this folder.
 {%- endcomment -%}
 
 # <skill-name>
@@ -23,13 +24,15 @@ nav_order: <next number, below the Glossary's 100>
 
 ## Purpose
 
-<What the skill does and the outcome it gets you. Link glossary terms.>
+<What the skill does and the outcome it gets you. Link glossary terms.> To run it, see
+[<how-to title>]({{ site.baseurl }}/how-to/<how-to-slug>/). For why, see
+[<explanation title>]({{ site.baseurl }}/explanation/<explanation-slug>/).
 
 ## When to use it
 
 - <Situation.>
 
-<When not to use it, and what to use instead.>
+<When not to use it, and what to use instead, linking it: [<alternative>](<link>).>
 
 ## What it reads
 
