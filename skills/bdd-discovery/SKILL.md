@@ -44,7 +44,7 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
   glossary's terms, else the stakeholders' words.
 - **One rule per distinct condition or decision**: check every rule against [`references/rules.md`](references/rules.md).
 - **Keep examples rough but concrete**: check every example against [`references/examples.md`](references/examples.md).
-- **Treat questions as progress**: check every question against [`references/questions.md`](references/questions.md).
+- **Treat red cards as progress**: check every red card against [`references/questions.md`](references/questions.md).
 - **Let rules and examples reveal better story slices**: slice by moving whole rules, per
   [`references/slicing.md`](references/slicing.md).
 
