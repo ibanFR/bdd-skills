@@ -1,8 +1,7 @@
 # Questions
 
-A red card holds an unknown, open decision or contradiction nobody in
-the room can settle, or an assumption the team is proceeding on. Park
-it for an owner and move on.
+A red card holds a question nobody in the room can answer, or an
+assumption the team is proceeding on. Capture it and move on.
 
 Red cards are progress: they turn unknown unknowns into known unknowns,
 so an example with no agreed outcome becomes a visible, nameable gap
