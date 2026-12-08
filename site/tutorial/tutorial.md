@@ -14,9 +14,10 @@ A guided first run of the bdd-discovery skill, from a story to a map ready for f
 1. TOC
 {:toc}
 
-In this tutorial you map one small story with your coding agent. You play the product owner. The agent drafts rules,
-invents examples and keeps the map tidy. By the end you will have a map with
-[rules]({{ site.baseurl }}/reference/glossary/#rule), [examples]({{ site.baseurl }}/reference/glossary/#example), a
+In this tutorial you map one small [story]({{ site.baseurl }}/reference/glossary/#story) with your coding agent. You
+play the product owner. The agent drafts rules, invents examples and keeps the map tidy. By the end you will have a
+map with [rules]({{ site.baseurl }}/reference/glossary/#rule),
+[examples]({{ site.baseurl }}/reference/glossary/#example), a
 [question]({{ site.baseurl }}/reference/glossary/#question) and a
 [new story]({{ site.baseurl }}/reference/glossary/#new-story), and you will check that it is
 [ready for formulation]({{ site.baseurl }}/reference/glossary/#ready-for-formulation).
@@ -157,13 +158,13 @@ The agent drafts it as a rule on your map, with an example:
 > Peter asks the courier to take it to his office instead. \\
 > The courier agrees, and the order goes to his office.
 
-This rule clashes with your first one, where changes stop at pickup, and it brings in a new person, the courier, who
-has to agree. The agent spots that this is new behaviour, bigger than the story you started with. It proposes moving
-the rule, with its example, onto a new story:
+This is a large discovery: it clashes with your first rule, where changes stop at pickup, and it needs a new person,
+the courier, to agree. The skill captures large discoveries as new stories, so the agent proposes moving the rule,
+with its example, onto one:
 
 > **New story:** Redirect an order on its way, with the courier's agreement.
 
-Agree to it:
+If your agent doesn't offer a new story, ask it for one. Then agree to it:
 
 ```text
 Yes, move it to a new story.
@@ -190,10 +191,11 @@ Is this story ready for formulation?
 ```
 
 It checks the map against the five conditions for
-[Ready for formulation]({{ site.baseurl }}/reference/skills/bdd-discovery/#ready-for-formulation). You stated the
-problem in Step 1. The key rules are visible. The risky rule, pickup, has concrete examples. The open question and
-any assumption are captured: you said you'd own the question and confirm the assumption. The redirect rule is sliced
-away onto its new story. The story is ready, and the next step would be to write its examples as Gherkin.
+[Ready for formulation]({{ site.baseurl }}/reference/glossary/#ready-for-formulation). The problem is agreed: you set
+it in Step 1 as product owner, and every rule works toward it. The key rules are visible. The risky rule, pickup,
+has concrete examples. The open question and any assumption are captured: you said you'd own the question and
+confirm the assumption. The redirect rule is sliced away onto its new story. The story is ready, and the next step
+would be to write its examples as Gherkin.
 
 ## What you did
 
