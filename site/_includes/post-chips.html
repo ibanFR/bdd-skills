@@ -1,0 +1,11 @@
+{%- comment -%}
+  The category and tag chips of one post. Param: post.
+{%- endcomment -%}
+<div class="post-chips">
+  {%- for category in include.post.categories %}
+  {% include chip.html type="category" name=category %}
+  {%- endfor %}
+  {%- for tag in include.post.tags %}
+  {% include chip.html type="tag" name=tag %}
+  {%- endfor %}
+</div>
