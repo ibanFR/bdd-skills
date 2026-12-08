@@ -26,6 +26,10 @@ The state of a story whose problem is agreed, key rules are visible, risky or un
 examples, open questions are captured and owned, and out-of-scope behaviour is sliced away to new stories.
 _Avoid_: Definition of Ready, ready to pull, readiness
 
+**Spec**:
+The problem statement, solution and user stories discovery drafts rules from: the parent issue's, else the story's
+own.
+
 ### Example Mapping
 
 **Story**:
@@ -51,8 +55,17 @@ _Avoid_: Blocker, open point
 **Assumption**:
 A question the team proceeds on as if answered, kept visible until someone confirms it.
 
+**Blue card**:
+The Example Mapping card that holds one rule.
+
+**Green card**:
+The Example Mapping card that holds one example.
+
 **Red card**:
 The Example Mapping card that holds one question or assumption.
+
+**Yellow card**:
+The Example Mapping card that holds the story or a new story.
 
 **New story**:
 A story holding behaviour moved out of scope during Example Mapping, taking whole rules with their examples.
