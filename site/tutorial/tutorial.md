@@ -112,7 +112,7 @@ starts it.
 
 ## Step 4: Park what you can't answer
 
-Ask a question nobody in the room can settle:
+Ask a question nobody in the session can settle:
 
 ```text
 If Peter moves the delivery further away but still inside the range, does the delivery fee change?

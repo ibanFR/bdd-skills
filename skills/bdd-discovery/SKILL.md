@@ -33,7 +33,7 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
 2. Walk each rule and invent concrete examples that test whether it is
    stated correctly.
 3. Put each example under the rule it illustrates.
-4. Capture uncertainty as questions; do not solve everything in the room.
+4. Capture uncertainty as questions; do not solve everything in the session.
 5. Capture tangents or large discoveries as new stories.
 6. Check every rule, example and question against its reference; done
    when no card fails a check.
