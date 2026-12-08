@@ -1,17 +1,17 @@
 # Questions
 
-A question holds an unknown, open decision or contradiction nobody in
+A red card holds an unknown, open decision or contradiction nobody in
 the room can settle, or an assumption the team is proceeding on. Park
 it for an owner and move on.
 
-Questions are progress: they turn unknown unknowns into known unknowns,
+Red cards are progress: they turn unknown unknowns into known unknowns,
 so an example with no agreed outcome becomes a visible, nameable gap
 instead of a mid-sprint surprise. A visibly parked question also stops
 the discussion going in circles.
 
 ## What a good question looks like
 
-Check every question you suggest or review against these; it does at
+Check every red card you suggest or review against these; it does at
 least one:
 
 - **Names an unknown**: a fact the story depends on that nobody in the
