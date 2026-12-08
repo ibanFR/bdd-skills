@@ -42,7 +42,7 @@ The skill's inputs are under [What it reads]({{ site.baseurl }}/reference/skills
 
 5. Give every open question an owner. The skill doesn't say how to record one.
 
-6. When the agent proposes splitting off behaviour, agree to move whole rules, with their examples, onto new stories.
+6. When the agent proposes slicing off behaviour, agree to move whole rules, with their examples, onto new stories.
 
 7. Stop when the skill is done, which is when no card fails a check. The checks are on the reference page: [Checks per card]({{ site.baseurl }}/reference/skills/bdd-discovery/#checks-per-card).
 

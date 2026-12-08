@@ -89,12 +89,11 @@ story have no check in the skill.
 | On the map | The skill reads it as |
 |---|---|
 | Many Question cards | Too much uncertainty. Research, or invite the right person |
-| Many unrelated Rule cards | Suggest new stories |
+| Many unrelated Rule cards ([slicing reference]({{ site.repository }}/blob/main/skills/bdd-discovery/references/slicing.md)) | Propose slicing. Eight or more unrelated rules is the size signal |
 | Many Example cards under one rule | The rule may hide smaller rules |
 | New story cards | Useful scope control, not failure |
-| Eight or more unrelated rules on one map ([slicing reference]({{ site.repository }}/blob/main/skills/bdd-discovery/references/slicing.md)) | A size signal: propose moving whole rules onto new stories |
 
-No count is given for many cards.
+No count is given for the other signals.
 
 ## Ready for formulation
 
