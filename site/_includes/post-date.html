@@ -1,0 +1,4 @@
+{%- comment -%}
+  A post's publication date, in the one format the blog uses. Param: date.
+{%- endcomment -%}
+<time class="post-date" datetime="{{ include.date | date_to_xmlschema }}">{{ include.date | date: "%B %-d, %Y" }}</time>

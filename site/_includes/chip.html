@@ -1,0 +1,8 @@
+{%- comment -%}
+  One category or tag chip linking to its archive page. The URL comes from the
+  jekyll-archives permalink in _config.yml, so the pattern lives in one place.
+  Params: type ("category" or "tag"), name, count (optional).
+{%- endcomment -%}
+{%- assign chip_slug = include.name | slugify -%}
+{%- assign chip_url = site.jekyll-archives.permalinks[include.type] | replace: ":name", chip_slug -%}
+<a href="{{ chip_url | relative_url }}" class="chip chip-{{ include.type }}">{% if include.type == "tag" %}#{% endif %}{{ include.name }}{% if include.count %} <span class="chip-count">{{ include.count }}</span>{% endif %}</a>

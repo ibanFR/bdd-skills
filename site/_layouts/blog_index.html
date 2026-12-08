@@ -1,0 +1,56 @@
+---
+layout: default
+---
+
+<div class="blog-index">
+  <h1>Blog</h1>
+  <p>Release notes, discovery notes and announcements from BDD Skills.</p>
+
+  {% comment %}
+    site.tags / site.categories map each name to its posts, so untagged posts
+    contribute nothing and names containing commas stay intact. `sort` turns
+    the map into [name, posts] pairs ordered by name.
+  {% endcomment %}
+  {% assign all_tags = site.tags | sort %}
+  {% assign all_categories = site.categories | sort %}
+
+  {% if all_categories.size > 0 or all_tags.size > 0 %}
+  <div class="taxonomy-section">
+    {% if all_categories.size > 0 %}
+    <div class="taxonomy-group">
+      <span class="taxonomy-label">Categories:</span>
+      {% for category in all_categories %}
+        {% assign name = category[0] %}{% assign count = category[1].size %}
+        {% include chip.html type="category" name=name count=count %}
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if all_tags.size > 0 %}
+    <div class="taxonomy-group">
+      <span class="taxonomy-label">Tags:</span>
+      {% for tag in all_tags %}
+        {% assign name = tag[0] %}{% assign count = tag[1].size %}
+        {% include chip.html type="tag" name=name count=count %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if site.posts.size == 0 %}
+    <p>No posts yet.</p>
+  {% else %}
+    <ul class="post-list">
+      {% for post in site.posts %}
+        <li class="post-item">
+          {% include post-date.html date=post.date %}
+          <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          {% if post.excerpt %}
+            <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 30 }}</p>
+          {% endif %}
+          {% include post-chips.html post=post %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>

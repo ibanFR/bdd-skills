@@ -1,0 +1,28 @@
+---
+layout: default
+---
+
+<div class="archive-page">
+  <h1>
+    {% if page.type == "tag" %}Posts tagged &ldquo;{{ page.title }}&rdquo;
+    {% elsif page.type == "category" %}Posts in &ldquo;{{ page.title }}&rdquo;
+    {% else %}{{ page.title }}
+    {% endif %}
+  </h1>
+
+  {% if page.posts.size == 0 %}
+    <p>No posts found.</p>
+  {% else %}
+    <ul class="post-list">
+      {% for post in page.posts %}
+        <li class="post-item">
+          {% include post-date.html date=post.date %}
+          <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          {% include post-chips.html post=post %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <p><a href="{{ site.baseurl }}/blog/">&larr; Back to Blog</a></p>
+</div>
