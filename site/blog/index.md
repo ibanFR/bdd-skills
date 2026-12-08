@@ -1,6 +1,6 @@
 ---
 layout: blog_index
 title: Blog
-nav_order: 6
+nav_exclude: true
 permalink: /blog/
 ---
