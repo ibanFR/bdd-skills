@@ -29,6 +29,7 @@ _Avoid_: Definition of Ready, ready to pull, readiness
 **Spec**:
 The problem statement, solution and user stories from which discovery drafts rules: the parent issue's, else the
 story's own.
+_Avoid_: Specification
 
 ### Example Mapping
 
