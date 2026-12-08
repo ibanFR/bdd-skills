@@ -1,15 +1,11 @@
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
-
-# Sample workflow for building and deploying a Jekyll site to GitHub Pages
+# Builds the documentation site in site/ with Jekyll on every pull request that
+# touches it, and deploys it to GitHub Pages when main changes.
 name: Deploy Jekyll site to Pages
 
 on:
   push:
     branches: ['main']
-    paths:
+    paths: &site-paths
       - 'site/**'
       - 'GLOSSARY.md'
       - '.github/workflows/pages.yml'
@@ -17,10 +13,7 @@ on:
   # Build (without deploying) on pull requests so a broken site fails the PR
   # instead of the deploy after merge.
   pull_request:
-    paths:
-      - 'site/**'
-      - 'GLOSSARY.md'
-      - '.github/workflows/pages.yml'
+    paths: *site-paths
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -41,7 +34,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: read # actions/configure-pages reads the Pages site configuration
     defaults:
       run:
         working-directory: site
@@ -56,9 +48,6 @@ jobs:
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
           cache-version: 0 # Increment this number if you need to re-download cached gems
           working-directory: '${{ github.workspace }}/site'
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v5.0.0
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default. Uses baseurl from
         # _config.yml, the same value the Blog aux link hard-codes.
