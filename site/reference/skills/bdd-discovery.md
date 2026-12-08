@@ -89,7 +89,7 @@ story have no check in the skill.
 | On the map | The skill reads it as |
 |---|---|
 | Many Question cards | Too much uncertainty. Research, or invite the right person |
-| Many unrelated Rule cards | Slice: move whole rules onto new stories |
+| Many unrelated Rule cards | Suggest new stories |
 | Many Example cards under one rule | The rule may hide smaller rules |
 | New story cards | Useful scope control, not failure |
 | Eight or more unrelated rules on one map ([slicing reference]({{ site.repository }}/blob/main/skills/bdd-discovery/references/slicing.md)) | A size signal: propose moving whole rules onto new stories |
