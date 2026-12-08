@@ -35,7 +35,7 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
 3. Put each example under the rule it illustrates.
 4. Capture uncertainty as questions; do not solve everything in the session.
 5. Capture tangents or large discoveries as new stories.
-6. Done when no rule, example or red card fails its check under Discovery Habits.
+6. Done when no rule, example or question fails its check under Discovery Habits.
 
 ## Discovery Habits
 
