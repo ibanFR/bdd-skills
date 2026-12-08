@@ -45,17 +45,6 @@ your project, what it produces, and what its words mean in the [Glossary](https:
    Once the ticket passes the skill's
    [Ready for Formulation?](skills/bdd-discovery/SKILL.md#ready-for-formulation) check, relabel it `ready-for-agent`.
 
-## Run the evals
-
-The plugin's eval suite in [`skills/evals/`](skills/evals) checks that each skill triggers on its intended request
-and produces what it promises. From the repo root:
-
-```bash
-claude plugin eval skills
-```
-
-Each run also runs every case without the plugin, so the report shows the difference the skill makes.
-
 ## Learn more about BDD
 
 The [Behavior-Driven Development Guide](https://github.com/ibanFR/bdd-guide) explains discovery, formulation and
