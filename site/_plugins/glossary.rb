@@ -38,6 +38,8 @@ module Glossary
         terms.last.definition << line.strip
       end
     end
+    raise ArgumentError, "glossary: group '#{group}' has no terms" if terms.empty?
+
     terms
   end
 
