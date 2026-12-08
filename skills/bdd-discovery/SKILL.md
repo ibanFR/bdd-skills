@@ -21,7 +21,7 @@ Cards:
 - **Story**: the work under discussion.
 - **Rules**: business rules, constraints, policies, or acceptance criteria.
 - **Examples**: concrete cases that illustrate one rule.
-- **Questions**: unknowns, assumptions, missing decisions, or research.
+- **Questions**: unknowns, open decisions, contradictions, or assumptions.
 - **New stories**: behaviour discovered but sliced out of scope.
 
 Traditional colours: yellow story and new stories, blue rules, green examples, red questions.
@@ -44,13 +44,13 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
   glossary's terms, else the stakeholders' words.
 - **One rule per distinct condition or decision**: check every rule against [`references/rules.md`](references/rules.md).
 - **Keep examples rough but concrete**: check every example against [`references/examples.md`](references/examples.md).
-- **Treat red cards as progress**: check every red card against [`references/questions.md`](references/questions.md).
+- **Treat questions as progress**: check every question against [`references/questions.md`](references/questions.md).
 - **Let rules and examples reveal better story slices**: slice by moving whole rules, per
   [`references/slicing.md`](references/slicing.md).
 
 ## Reading the Map
 
-- Many red cards: too much uncertainty; research or invite the right person.
+- Many questions: too much uncertainty; research or invite the right person.
 - Many blue cards: story may be too broad or complex.
 - Many green cards under one rule: the rule may hide smaller rules.
 - New story cards: useful scope control, not failure.

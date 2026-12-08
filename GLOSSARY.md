@@ -44,7 +44,7 @@ _Avoid_: Scenario, test case
 An example showing where a rule does not apply or produces a different outcome.
 
 **Question**:
-An unknown, missing decision or contradiction about a story that nobody in the session can settle, parked for an
+An unknown, open decision or contradiction about a story that nobody in the session can settle, parked for an
 owner to resolve.
 _Avoid_: Red card, blocker, open point
 
