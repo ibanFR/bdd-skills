@@ -36,7 +36,7 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
 3. Put each example under the rule it illustrates.
 4. Capture uncertainty as questions; do not solve everything in the session.
 5. Capture tangents or large discoveries as new stories.
-6. Done when no card fails its check under Discovery Habits.
+6. Done when no rule, example or red card fails its check under Discovery Habits.
 
 ## Discovery Habits
 
@@ -45,13 +45,11 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
 - **One rule per distinct condition or decision**: check every rule against [`references/rules.md`](references/rules.md).
 - **Keep examples rough but concrete**: check every example against [`references/examples.md`](references/examples.md).
 - **Treat red cards as progress**: check every red card against [`references/questions.md`](references/questions.md).
-- **Let rules and examples reveal better story slices**: slice by moving whole rules, per
-  [`references/slicing.md`](references/slicing.md).
 
 ## Reading the Map
 
 - Many red cards: too much uncertainty; research or invite the right person.
-- Many blue cards: the story may be too broad; [`references/slicing.md`](references/slicing.md) gives the size signal.
+- Many unrelated blue cards: slice by moving whole rules onto new stories, per [`references/slicing.md`](references/slicing.md).
 - Many green cards under one rule: the rule may hide smaller rules.
 - New story cards: useful scope control, not failure.
 
