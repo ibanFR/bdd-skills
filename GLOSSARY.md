@@ -13,7 +13,7 @@ _Avoid_: Refinement, grooming
 
 **Formulation**:
 The step after discovery, where agreed examples are written as Gherkin scenarios.
-_Avoid_: Specification, writing tests
+_Avoid_: Writing tests
 
 **Example Mapping**:
 A time-boxed discovery technique that lays out one story's rules, examples and questions on cards.
@@ -27,8 +27,8 @@ examples, open questions are captured and owned, and out-of-scope behaviour is s
 _Avoid_: Definition of Ready, ready to pull, readiness
 
 **Spec**:
-The problem statement, solution and user stories discovery drafts rules from: the parent issue's, else the story's
-own.
+The problem statement, solution and user stories from which discovery drafts rules: the parent issue's, else the
+story's own.
 
 ### Example Mapping
 
