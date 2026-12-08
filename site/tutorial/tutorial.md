@@ -13,7 +13,7 @@ A guided first run of the bdd-discovery skill, from a story to a map ready for f
 
 {: .note }
 This tutorial is coming soon. Its progress is tracked in the
-[project's issues]({{ site.repository }}/issues?q=is%3Aissue+tutorial).
+[issue #22]({{ site.repository }}/issues/22).
 
 Until it is ready, [install the skills]({{ site.baseurl }}/how-to/install-the-skills/) and follow
 [Run discovery on a story]({{ site.baseurl }}/how-to/run-discovery-on-a-story/).
