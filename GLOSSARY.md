@@ -44,12 +44,15 @@ _Avoid_: Scenario, test case
 An example showing where a rule does not apply or produces a different outcome.
 
 **Question**:
-An unknown, missing decision or contradiction about a story that nobody in the session can settle, parked for an
+An unknown, open decision or contradiction about a story that nobody in the session can settle, parked for an
 owner to resolve.
-_Avoid_: Red card, blocker, open point
+_Avoid_: Blocker, open point
 
 **Assumption**:
 A question the team proceeds on as if answered, kept visible until someone confirms it.
+
+**Red card**:
+The Example Mapping card that holds one question or assumption.
 
 **New story**:
 A story holding behaviour moved out of scope during Example Mapping, taking whole rules with their examples.

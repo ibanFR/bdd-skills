@@ -21,7 +21,7 @@ Cards:
 - **Story**: the work under discussion.
 - **Rules**: business rules, constraints, policies, or acceptance criteria.
 - **Examples**: concrete cases that illustrate one rule.
-- **Questions**: unknowns, assumptions, missing decisions, or research.
+- **Questions**: unknowns, open decisions, contradictions, or assumptions.
 - **New stories**: behaviour discovered but sliced out of scope.
 
 Traditional colours: yellow story and new stories, blue rules, green examples, red questions.
@@ -33,7 +33,7 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
 2. Walk each rule and invent concrete examples that test whether it is
    stated correctly.
 3. Put each example under the rule it illustrates.
-4. Capture uncertainty as questions; do not solve everything in the room.
+4. Capture uncertainty as questions; do not solve everything in the session.
 5. Capture tangents or large discoveries as new stories.
 6. Check every rule, example and question against its reference; done
    when no card fails a check.

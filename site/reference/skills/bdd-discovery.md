@@ -79,6 +79,7 @@ story have no check in the skill.
 | Example | every check | Concrete | Named personas, actual addresses, real states, amounts, dates |
 | Example | every check | About behaviour | Says "option" or "property", not "button", "dropdown" or "modal" |
 | Example | every check | Counter-examples earn their place | Edge cases that change the design are worth a card |
+| Question | at least one check | Names an unknown | A fact the story depends on that nobody in the session knows, such as "What is the carrier's parcel limit?" |
 | Question | at least one check | Names an open decision | One the story does not make |
 | Question | at least one check | Flags a contradiction | Between the description and a comment, or a prior decision |
 | Question | at least one check | Labels an assumption | Written as "Assumption: …" |
