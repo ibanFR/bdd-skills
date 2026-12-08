@@ -52,11 +52,11 @@ The skill names no glossary file or location. For a typical setup, see
 
 | Card | Colour | Holds |
 |---|---|---|
-| [Story]({{ site.baseurl }}/reference/glossary/#story) | Yellow | The work under discussion |
-| [Rule]({{ site.baseurl }}/reference/glossary/#rule) | Blue | One aspect of the story's behaviour, stated in general terms |
-| [Example]({{ site.baseurl }}/reference/glossary/#example) | Green | One concrete situation that illustrates one rule. Includes [counter-examples]({{ site.baseurl }}/reference/glossary/#counter-example), where a rule does not apply or gives a different outcome |
-| [Question]({{ site.baseurl }}/reference/glossary/#question) | Red | An unknown, missing decision, contradiction or research task that nobody in the session can settle, parked for an owner. An [assumption]({{ site.baseurl }}/reference/glossary/#assumption) is a kind of Question, labelled "Assumption: …" |
-| [New story]({{ site.baseurl }}/reference/glossary/#new-story) | Yellow | Behaviour moved out of scope, with its whole rules and examples |
+| [Story]({{ site.baseurl }}/reference/glossary/#story) | Yellow | What the session maps |
+| [Rule]({{ site.baseurl }}/reference/glossary/#rule) | Blue | Behaviour stated in general terms |
+| [Example]({{ site.baseurl }}/reference/glossary/#example) | Green | A concrete case under one rule. Includes [counter-examples]({{ site.baseurl }}/reference/glossary/#counter-example) |
+| [Question]({{ site.baseurl }}/reference/glossary/#question) | Red | What nobody in the session can settle. Includes [assumptions]({{ site.baseurl }}/reference/glossary/#assumption), labelled "Assumption: …" |
+| [New story]({{ site.baseurl }}/reference/glossary/#new-story) | Yellow | Behaviour sliced out of scope |
 
 The colours are the skill's traditional colours.
 

@@ -9,8 +9,9 @@ nav_order: <next number, below the Glossary's 100>
   Template for a skill reference page. Copy it to reference/skills/<skill-name>.md and fill every section in this
   order, so readers find things in the same place on every skill page. Write for the people choosing and running the
   skill, not for the agent. Every fact must match the skill's SKILL.md: copy the checklist bullets verbatim from it,
-  and name only inputs the skill itself names. Drop the checklist section only when the skill has none. Jekyll does
-  not build this folder.
+  and name only inputs the skill itself names. In "Cards it produces", link each card to the glossary and give a
+  short gist in Holds: the glossary defines the term, so don't restate its definition. Drop the checklist section only
+  when the skill has none. Jekyll does not build this folder.
 {%- endcomment -%}
 
 # <skill-name>
@@ -44,7 +45,7 @@ nav_order: <next number, below the Glossary's 100>
 
 | Card | Colour | Holds |
 |---|---|---|
-| <Card> | <Card colour> | <What it holds> |
+| <Card> | <Card colour> | <A short gist. The card name links to the glossary, which defines it: don't restate the definition> |
 
 ### Checks per card
 
