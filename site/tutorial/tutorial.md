@@ -67,7 +67,15 @@ Under each rule, the agent puts concrete examples. Find the one for the first ru
 It has a title and a few short steps, with a named person, a real place and a real order state, so you can say
 whether it is right.
 
-Read it as the product owner. It is right, so carry on.
+Now find the example under the second rule. It looks like this:
+
+> **The one where the new address is across the city** \\
+> Pizzeria Napoli delivers within 5 km. \\
+> Peter's order is "in preparation". \\
+> He changes the address to a friend's flat 11 km away. \\
+> The change is rejected.
+
+Read both as the product owner. They are right, so carry on.
 
 ## Step 3: Ask for the case that breaks the rule
 
@@ -92,7 +100,7 @@ What if the courier picks up the order while Peter is still typing the new addre
 
 The agent adds an edge case:
 
-> **The one where the courier arrives mid-change** \\
+> **The one where the courier picks up mid-change** \\
 > Peter starts the change at 18:04, while the order is "in preparation". \\
 > The courier picks it up at 18:05. \\
 > Peter submits the new address at 18:06. \\
@@ -120,17 +128,21 @@ The agent then asks whether there is a temporary workaround. Answer:
 For now, the fee stays what Peter paid. I'll own the question and decide it with finance.
 ```
 
-The agent records your answer as an example under the second rule, so the behaviour stays on the map while the
-question waits:
+The agent captures your workaround as an example, so the behaviour stays on the map while the question waits. An
+example illustrates one rule, and no rule on the map covers the fee yet, so the agent drafts one for it. The Question
+card stays beside the rule, to show it may change:
 
-> **The one where the fee stays put** \\
-> Peter moves his order from 1 km away to 4 km away. \\
+> **Rule:** The delivery fee stays what the customer paid when the address changes.
+>
+> **The one where Peter moves farther within range** \\
+> Peter paid €2.50 to have his order delivered 1 km from Pizzeria Napoli. \\
+> He changes the address to one 4 km away. \\
 > The fee stays €2.50.
 
 You may also see a card such as "Assumption: Peter can change the address more than once before pickup". That is an
 [assumption]({{ site.baseurl }}/reference/glossary/#assumption). Tell the agent you'll confirm it too.
 
-## Step 5: Move a tangent onto a new story
+## Step 5: Slice a rule onto a new story
 
 Bring up an idea that sounds related but is bigger than this story:
 
@@ -138,11 +150,8 @@ Bring up an idea that sounds related but is bigger than this story:
 Couldn't Peter just call the courier and redirect the order once it's on its way?
 ```
 
-The agent recognises new behaviour that doesn't belong in this story. It proposes moving it onto a new story,
-taking a whole rule with its examples:
+The agent drafts it as a rule on your map, with an example:
 
-> **New story:** Redirect an order on its way, with the courier's agreement.
->
 > **Rule:** An order on its way can be redirected if the courier agrees.
 >
 > **The one where the courier is two streets away** \\
@@ -150,23 +159,30 @@ taking a whole rule with its examples:
 > Peter asks the courier to take it to his office instead. \\
 > The courier agrees, and the order goes to his office.
 
+This rule clashes with your first one, where changes stop at pickup, and it brings in a new person, the courier, who
+has to agree. The agent spots that this is new behaviour, bigger than the story you started with. It proposes moving
+the rule, with its example, onto a new story:
+
+> **New story:** Redirect an order on its way, with the courier's agreement.
+
 Agree to it:
 
 ```text
 Yes, move it to a new story.
 ```
 
-The first rule of your story stays as it was: changes stop at pickup. You just sliced the story by moving a whole
-rule onto a new story.
+The redirect rule and its example move onto the new story card. Your first rule stays as it was: changes stop at
+pickup. You just sliced the story by moving a whole rule onto a new story.
 
 ## Step 6: Check the map is ready
 
 When no card fails one of the skill's checks, the agent says the map is done. Your map now holds:
 
 - the **story**: change the delivery address after ordering
-- two **rules**: changes stop at pickup, and new addresses must be in range
+- three **rules**: changes stop at pickup, new addresses must be in range, and the fee stays what was paid
 - **examples** under each rule, including a counter-example and an edge case
-- one **question** about the fee, which you said you'd own, and its workaround example
+- one **question** about the fee, which you said you'd own, and the workaround rule beside it
+- one **assumption**, if your agent made one, which you said you'd confirm
 - one **new story**: redirecting an order on its way
 
 Ask the agent:
@@ -177,9 +193,9 @@ Is this story ready for formulation?
 
 It checks the map against the five conditions for
 [Ready for formulation]({{ site.baseurl }}/reference/skills/bdd-discovery/#ready-for-formulation). You stated the
-problem in Step 1. The key rules are visible. The risky rule, pickup, has concrete examples. The open question is
-captured, and you said you own it. The redirect idea is sliced away. The story is ready, and the next step would be to
-write its examples as Gherkin.
+problem in Step 1. The key rules are visible. The risky rule, pickup, has concrete examples. The open question and
+any assumption are captured: you said you'd own the question and confirm the assumption. The redirect rule is sliced
+away onto its new story. The story is ready, and the next step would be to write its examples as Gherkin.
 
 ## What you did
 
