@@ -54,8 +54,8 @@ The skill names no glossary file or location. For a typical setup, see
 |---|---|---|
 | [Story]({{ site.baseurl }}/reference/glossary/#story) | Yellow | What the session maps |
 | [Rule]({{ site.baseurl }}/reference/glossary/#rule) | Blue | Behaviour stated in general terms |
-| [Example]({{ site.baseurl }}/reference/glossary/#example) | Green | A concrete case under one rule. Includes [counter-examples]({{ site.baseurl }}/reference/glossary/#counter-example) |
-| [Question]({{ site.baseurl }}/reference/glossary/#question) | Red | What nobody in the session can settle. Includes [assumptions]({{ site.baseurl }}/reference/glossary/#assumption), labelled "Assumption: …" |
+| [Example]({{ site.baseurl }}/reference/glossary/#example) | Green | How a rule plays out in one case. Includes [counter-examples]({{ site.baseurl }}/reference/glossary/#counter-example) |
+| [Question]({{ site.baseurl }}/reference/glossary/#question) | Red | What the team still has to find out. Includes [assumptions]({{ site.baseurl }}/reference/glossary/#assumption), labelled "Assumption: …" |
 | [New story]({{ site.baseurl }}/reference/glossary/#new-story) | Yellow | Behaviour sliced out of scope |
 
 The colours are the skill's traditional colours.

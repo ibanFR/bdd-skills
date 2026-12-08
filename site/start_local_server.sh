@@ -19,5 +19,6 @@ fi
 echo "Installing gem dependencies..."
 bundle install
 
-echo "Serving site at http://localhost:4000/bdd-skills/ (Ctrl+C to stop)..."
+baseurl="$(sed -n 's/^baseurl: *//p' _config.yml)"
+echo "Serving site at http://localhost:4000${baseurl}/ (Ctrl+C to stop)..."
 bundle exec jekyll serve --livereload "$@"
