@@ -128,16 +128,14 @@ The agent then asks whether there is a temporary workaround. Answer:
 For now, the fee stays what Peter paid. I'll own the question and decide it with finance.
 ```
 
-The agent captures your workaround as an example, so the behaviour stays on the map while the question waits. An
-example illustrates one rule, and no rule on the map covers the fee yet, so the agent drafts one for it. The Question
-card stays beside the rule, to show it may change:
+The agent captures your workaround as an example, so the behaviour stays on the map while the question waits. Peter's
+new address is still inside the range, so the example goes under your range rule. The Question card sits beside it,
+to show the outcome may change once you decide:
 
-> **Rule:** The delivery fee stays what the customer paid when the address changes.
->
 > **The one where Peter moves farther within range** \\
 > Peter paid €2.50 to have his order delivered 1 km from Pizzeria Napoli. \\
 > He changes the address to one 4 km away. \\
-> The fee stays €2.50.
+> The address change is accepted, and the fee stays €2.50.
 
 You may also see a card such as "Assumption: Peter can change the address more than once before pickup". That is an
 [assumption]({{ site.baseurl }}/reference/glossary/#assumption). Tell the agent you'll confirm it too.
@@ -179,9 +177,9 @@ pickup. You just sliced the story by moving a whole rule onto a new story.
 When no card fails one of the skill's checks, the agent says the map is done. Your map now holds:
 
 - the **story**: change the delivery address after ordering
-- three **rules**: changes stop at pickup, new addresses must be in range, and the fee stays what was paid
+- two **rules**: changes stop at pickup, and new addresses must be in range
 - **examples** under each rule, including a counter-example and an edge case
-- one **question** about the fee, which you said you'd own, and the workaround rule beside it
+- one **question** about the fee, which you said you'd own, with its workaround example beside it
 - one **assumption**, if your agent made one, which you said you'd confirm
 - one **new story**: redirecting an order on its way
 
