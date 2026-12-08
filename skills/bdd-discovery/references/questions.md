@@ -1,6 +1,6 @@
 # Questions
 
-A red card holds a question nobody in the room can answer, or an
+A red card holds a question nobody in the session can answer, or an
 assumption the team is proceeding on. Capture it and move on.
 
 Red cards are progress: they turn unknown unknowns into known unknowns,
