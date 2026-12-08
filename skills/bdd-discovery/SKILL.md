@@ -19,7 +19,7 @@ Keep it small, low-tech, and time-boxed.
 Cards:
 
 - **Story**: the work under discussion.
-- **Rules**: business rules, constraints, policies, or acceptance criteria.
+- **Rules**: one aspect of the story's behaviour each, stated in general terms.
 - **Examples**: concrete cases that illustrate one rule.
 - **Questions**: unknowns, open decisions, contradictions, or assumptions.
 - **New stories**: behaviour discovered but sliced out of scope.
@@ -29,14 +29,14 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
 ## How to Run It
 
 1. Read the spec (the parent issue's problem statement, solution and
-   user stories, else the story's own) and draft rules from it.
+   user stories, else the story's own problem statement, solution and
+   user stories) and draft rules from it.
 2. Walk each rule and invent concrete examples that test whether it is
    stated correctly.
 3. Put each example under the rule it illustrates.
 4. Capture uncertainty as questions; do not solve everything in the session.
 5. Capture tangents or large discoveries as new stories.
-6. Check every rule, example and question against its reference; done
-   when no card fails a check.
+6. Done when no card fails its check under Discovery Habits.
 
 ## Discovery Habits
 
@@ -51,7 +51,7 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
 ## Reading the Map
 
 - Many red cards: too much uncertainty; research or invite the right person.
-- Many blue cards: story may be too broad or complex.
+- Many blue cards: the story may be too broad; [`references/slicing.md`](references/slicing.md) gives the size signal.
 - Many green cards under one rule: the rule may hide smaller rules.
 - New story cards: useful scope control, not failure.
 

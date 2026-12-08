@@ -2,7 +2,8 @@
 
 A rule states one aspect of the story's behaviour in general terms;
 the examples under it are its concrete cases. Label each card **rule**,
-whatever the team calls it.
+whatever the team calls it (business rule, acceptance criterion,
+requirement).
 
 ## What a good rule looks like
 
