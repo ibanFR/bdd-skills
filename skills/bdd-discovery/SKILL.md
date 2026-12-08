@@ -28,9 +28,8 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
 
 ## How to Run It
 
-1. Read the spec (the parent issue's problem statement, solution and
-   user stories, else the story's own problem statement, solution and
-   user stories) and draft rules from it.
+1. Read the spec (problem statement, solution and user stories: the
+   parent issue's, else the story's own) and draft rules from it.
 2. Walk each rule and invent concrete examples that test whether it is
    stated correctly.
 3. Put each example under the rule it illustrates.
