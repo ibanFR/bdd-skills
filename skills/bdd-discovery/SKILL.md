@@ -50,7 +50,7 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
 
 ## Reading the Map
 
-- Many questions: too much uncertainty; research or invite the right person.
+- Many red cards: too much uncertainty; research or invite the right person.
 - Many blue cards: story may be too broad or complex.
 - Many green cards under one rule: the rule may hide smaller rules.
 - New story cards: useful scope control, not failure.
