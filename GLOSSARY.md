@@ -13,7 +13,7 @@ _Avoid_: Refinement, grooming
 
 **Formulation**:
 The step after discovery, where agreed examples are written as Gherkin scenarios.
-_Avoid_: Specification, writing tests
+_Avoid_: Writing tests
 
 **Example Mapping**:
 A time-boxed discovery technique that lays out one story's rules, examples and questions on cards.
@@ -25,6 +25,11 @@ The product, development and testing perspectives that take part in discovery to
 The state of a story whose problem is agreed, key rules are visible, risky or unclear rules have concrete
 examples, open questions are captured and owned, and out-of-scope behaviour is sliced away to new stories.
 _Avoid_: Definition of Ready, ready to pull, readiness
+
+**Spec**:
+The problem statement, solution and user stories from which discovery drafts rules: the parent issue's, else the
+story's own.
+_Avoid_: Specification
 
 ### Example Mapping
 
@@ -51,8 +56,17 @@ _Avoid_: Blocker, open point
 **Assumption**:
 A question the team proceeds on as if answered, kept visible until someone confirms it.
 
+**Blue card**:
+The Example Mapping card that holds one rule.
+
+**Green card**:
+The Example Mapping card that holds one example.
+
 **Red card**:
 The Example Mapping card that holds one question or assumption.
+
+**Yellow card**:
+The Example Mapping card that holds the story or a new story.
 
 **New story**:
 A story holding behaviour moved out of scope during Example Mapping, taking whole rules with their examples.

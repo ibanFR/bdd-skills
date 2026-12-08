@@ -42,7 +42,7 @@ The skill's inputs are under [What it reads]({{ site.baseurl }}/reference/skills
 
 5. Give every open question an owner. The skill doesn't say how to record one.
 
-6. When the agent proposes splitting off behaviour, agree to move whole rules, with their examples, onto new stories.
+6. When the agent proposes slicing off behaviour, agree to move whole rules, with their examples, onto new stories.
 
 7. Stop when the skill is done, which is when no card fails a check. The checks are on the reference page: [Checks per card]({{ site.baseurl }}/reference/skills/bdd-discovery/#checks-per-card).
 
@@ -51,7 +51,7 @@ The skill's inputs are under [What it reads]({{ site.baseurl }}/reference/skills
 The agent maps the story onto [cards]({{ site.baseurl }}/reference/skills/bdd-discovery/#cards-it-produces). For what each signal means, see [Reading the map]({{ site.baseurl }}/reference/skills/bdd-discovery/#reading-the-map). Then act on each signal:
 
 - **Many question cards:** research the answers, or invite the person who has them.
-- **Many rule cards:** the story may be too broad. Move whole rules, with their examples, onto new stories ([slicing reference]({{ site.repository }}/blob/main/skills/bdd-discovery/references/slicing.md)). Eight or more unrelated rules is the size signal: when the agent proposes moving some rules onto new stories, accept or reject that proposal.
+- **Many unrelated rule cards:** slice. Move whole rules, with their examples, onto new stories ([slicing reference]({{ site.repository }}/blob/main/skills/bdd-discovery/references/slicing.md)). Eight or more unrelated rules is the size signal: when the agent proposes slicing, accept or reject that proposal.
 - **Many example cards under one rule:** the rule may hide smaller rules. If it bundles more than one condition or decision, split it into one rule per condition or decision ([rules reference]({{ site.repository }}/blob/main/skills/bdd-discovery/references/rules.md)).
 - **New story cards:** keep them.
 
