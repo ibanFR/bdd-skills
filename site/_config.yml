@@ -4,29 +4,30 @@ theme: just-the-docs
 
 url: https://ibanfr.github.io
 baseurl: /bdd-skills
-repository: https://github.com/ibanFR/bdd-skills
+repository: &repository https://github.com/ibanFR/bdd-skills
 
 # Note: just-the-docs renders aux_links hrefs verbatim (no relative_url filter),
 # so the Blog link must include the baseurl to resolve under project pages.
 aux_links:
   Blog: /bdd-skills/blog/
   Iván Fernández: https://ibanfr.github.io/
-  View on GitHub: https://github.com/ibanFR/bdd-skills
+  View on GitHub: *repository
 
 aux_links_new_tab: false
 back_to_top: true
 back_to_top_text: "Back to top"
 
-# Rendered by _includes/footer_custom.html at the bottom of every page.
-footer_content: 'Iván Fernández. Released under the <a href="https://github.com/ibanFR/bdd-skills/blob/main/LICENSE">MIT License</a>.'
+# Rendered by _includes/footer_custom.html at the bottom of every page, followed
+# by a link to the repository's LICENSE.
+footer_content: "Iván Fernández."
 
 # Footer "Edit this page on GitHub" link
 gh_edit_link: true
 gh_edit_link_text: "Edit this page on GitHub."
-gh_edit_repository: "https://github.com/ibanFR/bdd-skills"
+gh_edit_repository: *repository
 gh_edit_branch: "main"
 gh_edit_source: site
-gh_edit_view_mode: "tree"
+gh_edit_view_mode: "edit"
 
 callouts:
   warning:
