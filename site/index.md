@@ -23,8 +23,7 @@ any agent that reads skills.
 
 ## Where to go next
 
-- **New here?** A [Tutorial]({{ site.baseurl }}/tutorial/) for your first Example Mapping with an agent is coming
-  soon. Until then, [run discovery on a story]({{ site.baseurl }}/how-to/run-discovery-on-a-story/).
+- **New here?** Follow the [Tutorial]({{ site.baseurl }}/tutorial/) for your first Example Mapping with an agent.
 - **Want to get something done?** [Install the skills]({{ site.baseurl }}/how-to/install-the-skills/), then
   [run discovery on a story]({{ site.baseurl }}/how-to/run-discovery-on-a-story/).
 - **Looking something up?** The [Reference]({{ site.baseurl }}/reference/) has one page per skill and the
