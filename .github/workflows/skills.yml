@@ -1,0 +1,61 @@
+# Fails a pull request when a skill links to a missing file, or when the plugin
+# or marketplace manifest, or a skill's frontmatter, fails validation. Run the
+# same checks locally with:
+#
+#   python3 scripts/check_skill_links.py
+#   python3 scripts/check_plugin.py    # needs the Claude Code CLI
+#
+# No path filter on purpose: if this becomes a required status check, a check
+# skipped by a path filter never reports, which would block unrelated pull
+# requests.
+
+name: skills
+
+on:
+  pull_request:
+  push:
+    branches: ['main']
+
+permissions:
+  contents: read
+
+env:
+  # Pinned so a new CLI release can't turn the check red on its own. Raise it
+  # by hand, in a pull request that shows the check still passes.
+  CLAUDE_CODE_VERSION: 2.1.337
+  DISABLE_AUTOUPDATER: 1
+
+jobs:
+  check-skills:
+    name: check-skills
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Test the checks
+        run: python3 -m unittest discover scripts
+
+      - name: Check skill links
+        run: python3 scripts/check_skill_links.py
+
+      - name: Install the Claude Code CLI
+        id: install
+        if: ${{ !cancelled() }}
+        # Validation needs no sign-in, so the job needs no secrets. Package
+        # scripts are skipped, so the postinstall that copies the native
+        # binary over bin/claude.exe never runs: check_plugin.py is pointed
+        # at the binary in the runner's platform package instead.
+        run: |
+          npm install --global --ignore-scripts "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+          cli="$(npm root --global)/@anthropic-ai/claude-code"
+          claude="$cli/node_modules/@anthropic-ai/claude-code-linux-x64/claude"
+          "$claude" --version
+          echo "CLAUDE=$claude" >> "$GITHUB_ENV"
+
+      - name: Validate the plugin
+        # Runs even when the link check fails, so one run reports both.
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: python3 scripts/check_plugin.py

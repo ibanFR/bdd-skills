@@ -6,7 +6,8 @@ because `claude plugin eval` reads cases only from below the plugin root.
 ## Adding a skill
 
 List the skill's folder in `skills` in `skills/.claude-plugin/plugin.json`. The manifest names skill folders, not the
-plugin root, so `evals/` isn't loaded as a skill.
+plugin root, so `evals/` isn't loaded as a skill. Add its full name, such as `bdd-skills:bdd-discovery`, to
+`REQUIRED_SKILLS` in `scripts/check_plugin.py`, so CI fails if it's later renamed or moved.
 
 ## Evals
 

@@ -10,7 +10,7 @@ workflows:
         - 'actions/deploy-pages@v4.0.5'
         - 'actions/upload-pages-artifact@v4.0.0'
         - 'ruby/setup-ruby@v1.343.0'
-    '.github/workflows/skill-links.yml':
+    '.github/workflows/skills.yml':
         - 'actions/checkout@v6.1.0'
 dependencies:
     'actions/checkout@v6.1.0':
