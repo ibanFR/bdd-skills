@@ -36,6 +36,9 @@ def validate(path):
     except FileNotFoundError:
         print(f"error: {claude} not found; install the Claude Code CLI")
         return None
+    except OSError as error:
+        print(f"error: cannot run {claude}: {error}")
+        return None
     try:
         report = json.loads(result.stdout)
     except json.JSONDecodeError:

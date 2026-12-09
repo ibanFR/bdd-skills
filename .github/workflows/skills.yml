@@ -38,9 +38,13 @@ jobs:
         run: python3 -m unittest discover scripts
 
       - name: Install the Claude Code CLI
-        # Validation needs no sign-in, so the job needs no secrets. The CLI
-        # works without its postinstall script, so no package script is run.
-        run: npm install --global --ignore-scripts "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+        # Validation needs no sign-in, so the job needs no secrets. Package
+        # scripts are skipped, so the postinstall that copies the native
+        # binary over bin/claude.exe never runs: check_plugin.py is pointed
+        # at the binary in the runner's platform package instead.
+        run: |
+          npm install --global --ignore-scripts "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+          echo "CLAUDE=$(npm root --global)/@anthropic-ai/claude-code-linux-x64/claude" >> "$GITHUB_ENV"
 
       - name: Check skills
         run: python3 scripts/check_skills.py
