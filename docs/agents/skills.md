@@ -26,5 +26,6 @@ plugin root, so `evals/` isn't loaded as a skill.
 
 ## Links
 
-Every relative link in a Markdown file under `skills/` must resolve to a file inside `skills/`, since nothing else ships. Check with
-`python3 scripts/check_skill_links.py`; the `check-skill-links` job runs it on every pull request and push to `main`.
+Every relative link in a Markdown file under `skills/` must resolve to a file inside `skills/`, since nothing else
+ships. Check with `python3 scripts/check_skill_links.py`; the `check-skill-links` job runs it on every pull request
+and push to `main`.
