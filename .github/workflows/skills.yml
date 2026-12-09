@@ -1,8 +1,9 @@
 # Fails a pull request when a skill links to a missing file, or when the plugin
 # or marketplace manifest, or a skill's frontmatter, fails validation. Run the
-# same check locally, with the Claude Code CLI installed, with:
+# same checks locally with:
 #
-#   python3 scripts/check_skills.py
+#   python3 scripts/check_skill_links.py
+#   python3 scripts/check_plugin.py    # needs the Claude Code CLI
 #
 # No path filter on purpose: if this becomes a required status check, a check
 # skipped by a path filter never reports, which would block unrelated pull
@@ -37,7 +38,12 @@ jobs:
       - name: Test the checks
         run: python3 -m unittest discover scripts
 
+      - name: Check skill links
+        run: python3 scripts/check_skill_links.py
+
       - name: Install the Claude Code CLI
+        id: install
+        if: ${{ !cancelled() }}
         # Validation needs no sign-in, so the job needs no secrets. Package
         # scripts are skipped, so the postinstall that copies the native
         # binary over bin/claude.exe never runs: check_plugin.py is pointed
@@ -49,5 +55,7 @@ jobs:
           "$claude" --version
           echo "CLAUDE=$claude" >> "$GITHUB_ENV"
 
-      - name: Check skills
-        run: python3 scripts/check_skills.py
+      - name: Validate the plugin
+        # Runs even when the link check fails, so one run reports both.
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: python3 scripts/check_plugin.py
