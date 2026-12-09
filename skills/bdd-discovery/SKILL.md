@@ -1,6 +1,5 @@
 ---
 name: bdd-discovery
-allowed-tools: 5
 description: Use before writing Gherkin when exploring a story's behaviour, rules, examples, questions, scope, or readiness with stakeholders
 ---
 
