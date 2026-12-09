@@ -19,10 +19,9 @@ from urllib.parse import unquote
 
 DEFAULT_SKILLS_DIR = Path(__file__).resolve().parent.parent / "skills"
 
-FENCED_CODE = re.compile(
-    r"^ {0,3}(```|~~~).*?(?:^ {0,3}\1|\Z)", re.MULTILINE | re.DOTALL
-)
-CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`)(?:[^\n]|\n(?![ \t]*\n))+?(?<!`)\1(?!`)")
+FENCES = ("```", "~~~")
+BLANK_LINE = re.compile(r"(\n[ \t]*\n)")
+BACKTICKS = re.compile(r"`+")
 LINK_TARGET = r"(<[^>\n]*>|(?:[^()\s]|\([^()\s]*\))+)"
 INLINE_LINK = re.compile(r"\]\(\s*" + LINK_TARGET)
 REFERENCE_DEFINITION = re.compile(r"^ {0,3}\[(?!\^)[^\]]+\]:\s*" + LINK_TARGET, re.MULTILINE)
@@ -31,9 +30,55 @@ URL_SCHEME = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:")
 
 def link_targets(skill_file):
     text = skill_file.read_text(encoding="utf-8")
-    text = CODE_SPAN.sub("", FENCED_CODE.sub("", text))
+    text = strip_code_spans(strip_fenced_code(text))
     for target in INLINE_LINK.findall(text) + REFERENCE_DEFINITION.findall(text):
         yield target[1:-1] if target.startswith("<") else target
+
+
+def strip_fenced_code(text):
+    """Drop fenced code blocks; an unclosed fence runs to the end of the text."""
+    kept, fence = [], None
+    for line in text.splitlines(keepends=True):
+        stripped = line.lstrip(" ")
+        opens_or_closes = len(line) - len(stripped) <= 3
+        if fence is None and opens_or_closes and stripped.startswith(FENCES):
+            fence = stripped[:3]
+        elif fence is None:
+            kept.append(line)
+        elif opens_or_closes and stripped.startswith(fence):
+            fence = None
+    return "".join(kept)
+
+
+def strip_code_spans(text):
+    """Drop code spans: a backtick run up to the next run of the same length,
+    within one paragraph."""
+    parts = BLANK_LINE.split(text)
+    parts[::2] = [strip_paragraph_code_spans(part) for part in parts[::2]]
+    return "".join(parts)
+
+
+def strip_paragraph_code_spans(paragraph):
+    runs = list(BACKTICKS.finditer(paragraph))
+    kept, position, index = [], 0, 0
+    while index < len(runs):
+        opener = runs[index]
+        closer = next(
+            (
+                later
+                for later in range(index + 1, len(runs))
+                if len(runs[later].group()) == len(opener.group())
+            ),
+            None,
+        )
+        if closer is None:
+            index += 1
+            continue
+        kept.append(paragraph[position : opener.start()])
+        position = runs[closer].end()
+        index = closer + 1
+    kept.append(paragraph[position:])
+    return "".join(kept)
 
 
 def broken_links(skill_file, skills_dir):
