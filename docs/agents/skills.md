@@ -11,5 +11,5 @@ references it loads on demand.
 
 ## Links
 
-Every relative link in a skill must resolve to a file. Check with `python3 scripts/check_skill_links.py`; the
-`check-skill-links` job runs it on every pull request.
+Every relative link in a skill must resolve to a file inside `skills/`, since nothing else ships. Check with
+`python3 scripts/check_skill_links.py`; the `check-skill-links` job runs it on every pull request and push to `main`.
