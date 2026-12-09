@@ -33,13 +33,13 @@ _Avoid_: Specification
 
 ### Example Mapping
 
+**Example Map**:
+The picture of a story that Example Mapping leaves on a whiteboard: the story's card on top, each rule's card in a
+column with its examples beneath it, and questions to one side. "Map" alone means the same.
+
 **Story**:
 The piece of work under discussion in one Example Mapping session.
 _Avoid_: Ticket, feature
-
-**Example Map**:
-The cards one Example Mapping session lays out for a story, each example placed under the rule it illustrates.
-"Map" alone means the same.
 
 **Rule**:
 An abstract statement of one aspect of a story's behaviour, summarising a group of examples.
