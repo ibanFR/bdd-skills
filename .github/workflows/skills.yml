@@ -1,0 +1,44 @@
+# Fails a pull request when a skill links to a missing file, or when the plugin
+# or marketplace manifest, or a skill's frontmatter, fails validation. Run the
+# same check locally, with the Claude Code CLI installed, with:
+#
+#   python3 scripts/check_skills.py
+#
+# No path filter on purpose: if this becomes a required status check, a check
+# skipped by a path filter never reports, which would block unrelated pull
+# requests.
+
+name: skills
+
+on:
+  pull_request:
+  push:
+    branches: ['main']
+
+permissions:
+  contents: read
+
+env:
+  # Pinned so a new CLI release can't turn the check red on its own. Raise it
+  # by hand, in a pull request that shows the check still passes.
+  CLAUDE_CODE_VERSION: 2.1.337
+
+jobs:
+  check-skills:
+    name: check-skills
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Test the checks
+        run: python3 -m unittest discover scripts
+
+      - name: Install the Claude Code CLI
+        # Validation needs no sign-in, so the job needs no secrets.
+        run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+
+      - name: Check skills
+        run: python3 scripts/check_skills.py
