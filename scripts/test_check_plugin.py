@@ -170,6 +170,31 @@ class CheckPluginTest(unittest.TestCase):
         components = [call for call in self.calls() if call["skills"] is not None]
         self.assertEqual([call["skills"] for call in components], [["listed"]])
 
+    def test_malformed_plugin_json_reports_the_cli_error_without_crashing(self):
+        self.write("skills/.claude-plugin/plugin.json", '{"skills": ["./bdd-discovery"],')
+        self.reports["plugin"] = ok_report(
+            success=False,
+            provides=None,
+            manifest={"errors": [{"path": "json", "message": "Invalid JSON syntax"}], "warnings": []},
+        )
+
+        result = self.run_checker()
+
+        self.assertEqual(result.returncode, 1)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertIn("Invalid JSON syntax", result.stdout)
+
+    def test_skill_folders_with_the_same_name_are_all_validated(self):
+        self.write("skills/.claude-plugin/plugin.json", '{"skills": ["./a/review", "./b/review"]}')
+        self.write("skills/a/review/SKILL.md", "---\nname: review\n---\n")
+        self.write("skills/b/review/SKILL.md", "---\nname: review\n---\n")
+
+        result = self.run_checker()
+
+        self.assertNotIn("Traceback", result.stderr)
+        components = [call for call in self.calls() if call["skills"] is not None]
+        self.assertEqual(sum(len(call["skills"]) for call in components), 2)
+
     def test_directory_findings_other_than_notes_are_reported(self):
         self.reports["plugin"] = ok_report(
             directory={

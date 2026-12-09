@@ -80,8 +80,12 @@ def describe(file, item):
 
 
 def skill_folders(plugin_dir):
-    """The skill folders plugin.json lists, or those in its default skills/."""
-    manifest = json.loads((plugin_dir / ".claude-plugin" / "plugin.json").read_text())
+    """The skill folders plugin.json lists, or those in its default skills/.
+    Empty when plugin.json can't be read: its validation reports why."""
+    try:
+        manifest = json.loads((plugin_dir / ".claude-plugin" / "plugin.json").read_text())
+    except (OSError, ValueError):
+        return []
     listed = manifest.get("skills") if isinstance(manifest, dict) else None
     if isinstance(listed, str):
         listed = [listed]
@@ -89,6 +93,8 @@ def skill_folders(plugin_dir):
         listed = ["./skills"]
     folders = []
     for entry in listed:
+        if not isinstance(entry, str):
+            continue
         path = (plugin_dir / entry).resolve()
         folders += [path] if (path / "SKILL.md").is_file() else sorted(
             skill.parent for skill in path.glob("*/SKILL.md")
@@ -106,8 +112,12 @@ def check_frontmatter(plugin_dir):
         copy = Path(tmp).resolve()
         originals = {}
         for folder in folders:
-            shutil.copytree(folder, copy / "skills" / folder.name)
-            originals[f"{copy}/skills/{folder.name}/"] = f"{relative_to_cwd(folder)}/"
+            name, count = folder.name, 1
+            while (copy / "skills" / name).exists():
+                count += 1
+                name = f"{folder.name}-{count}"
+            shutil.copytree(folder, copy / "skills" / name)
+            originals[f"{copy}/skills/{name}/"] = f"{relative_to_cwd(folder)}/"
         report = validate(copy)
         if report is None:
             return None
