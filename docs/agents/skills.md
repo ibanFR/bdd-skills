@@ -1,7 +1,8 @@
 # Skills
 
 `skills/` is the plugin root and the only folder that ships. It holds one folder per skill, each a `SKILL.md` plus
-the references it loads on demand, and `evals/`, the plugin's eval suite.
+the references it loads on demand, and `evals/`, the plugin's eval suite. `evals/` ships on purpose: see
+[ADR 0001](../adr/0001-eval-suite-ships-with-the-plugin.md).
 
 ## Adding a skill
 
@@ -12,11 +13,11 @@ instead of the whole plugin root, so `evals/` is not loaded as a skill.
 
 - One case per scenario under `skills/evals/`, its folder named after the skill it exercises:
   `<skill>-<scenario>/`, with a `prompt.md` and `graders/`.
-- Graders check behaviour, not wording: never assert an exact sentence.
-- Run the suite from the repo root with `claude plugin eval skills`. The first run asks you to trust the plugin;
-  `--trust-plugin` answers for you. Results go to `skills/evals/results/`, which git ignores.
-- Each run includes a no-plugin baseline. Every case's `skill-used` grader sets `arm: both`, so a run where the skill
-  isn't used fails. The baseline always fails that grader, so part of the score difference only says the skill ran.
+- Graders judge behaviour: a pass holds under any phrasing of the same response.
+- Run the suite from the repo root with `claude plugin eval skills --trust-plugin`; without the flag, the first run
+  stops to ask you to trust the plugin.
+- Leave `arm` off each case's `skill-used` grader: it then runs with the plugin only and reports whether the skill
+  fired, and the baseline difference compares the behaviour graders alone.
 
 ## Licence and credits
 
