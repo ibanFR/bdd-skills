@@ -38,8 +38,9 @@ jobs:
         run: python3 -m unittest discover scripts
 
       - name: Install the Claude Code CLI
-        # Validation needs no sign-in, so the job needs no secrets.
-        run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+        # Validation needs no sign-in, so the job needs no secrets. The CLI
+        # works without its postinstall script, so no package script is run.
+        run: npm install --global --ignore-scripts "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
 
       - name: Check skills
         run: python3 scripts/check_skills.py
