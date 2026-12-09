@@ -118,6 +118,44 @@ class CheckSkillLinksTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("../../README.md", result.stdout)
 
+    def test_footnote_definition_is_not_a_link(self):
+        self.write("demo/SKILL.md", "Text[^1].\n\n[^1]: See the docs.\n")
+
+        result = run_checker(self.skills)
+
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_stray_backtick_does_not_hide_later_links(self):
+        self.write(
+            "demo/SKILL.md",
+            "Don't type ` here.\n\nSee [r](missing.md).\n\nAnd `code`.\n",
+        )
+
+        result = run_checker(self.skills)
+
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("missing.md", result.stdout)
+
+    def test_missing_skills_folder_fails(self):
+        result = run_checker(self.skills / "nope")
+
+        self.assertNotEqual(result.returncode, 0)
+
+    def test_link_with_parentheses_to_existing_file_passes(self):
+        self.write("demo/a(1).md", "# A\n")
+        self.write("demo/SKILL.md", "See [a](a(1).md).\n")
+
+        result = run_checker(self.skills)
+
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_link_syntax_inside_an_unclosed_fence_is_not_checked(self):
+        self.write("demo/SKILL.md", "Hi.\n\n```\n[r](missing.md)\n")
+
+        result = run_checker(self.skills)
+
+        self.assertEqual(result.returncode, 0, result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
