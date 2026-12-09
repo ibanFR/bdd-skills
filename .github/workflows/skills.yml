@@ -70,8 +70,8 @@ jobs:
   # Decides whether the evals can run. A job's `if` can't read secrets, so this
   # job reads the secret and the eval job is skipped on its output. Pull
   # requests from forks, and Dependabot's, get no repository secrets.
-  eval-credential:
-    name: eval-credential
+  check-eval-credential:
+    name: check-eval-credential
     runs-on: ubuntu-latest
     outputs:
       available: ${{ steps.check.outputs.available }}
@@ -97,8 +97,8 @@ jobs:
 
   run-evals:
     name: run-evals
-    needs: [check-skills, eval-credential]
-    if: ${{ needs.eval-credential.outputs.available == 'true' }}
+    needs: [check-skills, check-eval-credential]
+    if: ${{ needs.check-eval-credential.outputs.available == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -107,19 +107,19 @@ jobs:
           persist-credentials: false
 
       - name: Install the Claude Code CLI
-        # Same install as check-skills. The binary's folder goes on PATH too,
-        # in case the eval runner starts its agent runs as `claude`.
+        # Same install as check-skills, but the binary's folder goes on PATH so
+        # `claude` runs the native binary, not the bin/claude.exe placeholder.
         run: |
           npm install --global --ignore-scripts "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
           cli="$(npm root --global)/@anthropic-ai/claude-code"
-          bin="$cli/node_modules/@anthropic-ai/claude-code-linux-x64"
-          "$bin/claude" --version
-          echo "$bin" >> "$GITHUB_PATH"
+          bin_dir="$cli/node_modules/@anthropic-ai/claude-code-linux-x64"
+          "$bin_dir/claude" --version
+          echo "$bin_dir" >> "$GITHUB_PATH"
 
       - name: Run the evals
         # --trust-plugin answers the trust prompt: CI evaluates its own
-        # repository. The baseline arm (--ablation with-without) runs too, and
-        # the CLI exits non-zero when any case scores below 1.0.
+        # repository. The no-plugin baseline (--ablation with-without) runs too.
+        # The CLI exits non-zero when a case scores below --threshold (1.0).
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
