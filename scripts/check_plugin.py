@@ -50,66 +50,95 @@ def validate(path):
 
 
 def problems(report, with_directory=True):
-    """The (errors, warnings) in report, each a printable line."""
+    """The (errors, warnings) in report, each a printable line. Directory
+    findings never fail validation, so all but notes are warnings."""
     errors, warnings = [], []
-    manifest = report.get("manifest")
-    if manifest:
-        file = manifest.get("file", "manifest")
-        errors += [describe(file, item) for item in manifest.get("errors", [])]
-        warnings += [describe(file, item) for item in manifest.get("warnings", [])]
-    for content in report.get("contents") or []:
-        errors += [describe(content.get("file", "?"), item) for item in content.get("errors", [])]
-        warnings += [describe(content.get("file", "?"), item) for item in content.get("warnings", [])]
+    for part in [report.get("manifest")] + (report.get("contents") or []):
+        if part:
+            file = part.get("file", "?")
+            errors += [describe(file, item) for item in part.get("errors", [])]
+            warnings += [describe(file, item) for item in part.get("warnings", [])]
     if with_directory:
-        for finding in (report.get("directory") or {}).get("findings", []):
-            if finding.get("severity") == "warning":
-                warnings.append(describe(finding.get("file", "?"), finding))
+        warnings += [
+            describe(finding.get("file", "?"), finding)
+            for finding in (report.get("directory") or {}).get("findings", [])
+            if finding.get("severity") != "note"
+        ]
     if not report.get("success", True) and not errors:
         errors.append("validation failed without naming an error")
     return errors, warnings
 
 
 def describe(file, item):
+    file = relative_to_cwd(Path(file)) if Path(file).is_absolute() else file
     where = f" {item['path']}:" if item.get("path") else ""
     code = f" ({item['code']})" if item.get("code") else ""
     return f"{file}:{where} {item.get('message', '')}{code}"
 
 
 def skill_folders(plugin_dir):
-    return sorted(path.parent for path in plugin_dir.glob("*/SKILL.md"))
+    """The skill folders plugin.json lists, or those in its default skills/."""
+    manifest = json.loads((plugin_dir / ".claude-plugin" / "plugin.json").read_text())
+    listed = manifest.get("skills") if isinstance(manifest, dict) else None
+    if isinstance(listed, str):
+        listed = [listed]
+    if not isinstance(listed, list):
+        listed = ["./skills"]
+    folders = []
+    for entry in listed:
+        path = (plugin_dir / entry).resolve()
+        folders += [path] if (path / "SKILL.md").is_file() else sorted(
+            skill.parent for skill in path.glob("*/SKILL.md")
+        )
+    return folders
+
+
+def check_frontmatter(plugin_dir):
+    """Validate each skill from a copy in the default skills/<name> layout,
+    the only one where the CLI checks frontmatter. None if the CLI fails."""
+    folders = skill_folders(plugin_dir)
+    if not folders:
+        return [], []
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp).resolve()
+        originals = {}
+        for folder in folders:
+            shutil.copytree(folder, copy / "skills" / folder.name)
+            originals[f"{copy}/skills/{folder.name}/"] = f"{relative_to_cwd(folder)}/"
+        report = validate(copy)
+        if report is None:
+            return None
+        found = problems(report, with_directory=False)
+
+    def restore(line):
+        for copied, original in originals.items():
+            line = line.replace(copied, original)
+        return line
+
+    return [[restore(line) for line in lines] for lines in found]
 
 
 def main(argv):
     repo_dir = (Path(argv[1]) if len(argv) > 1 else DEFAULT_REPO_DIR).resolve()
     plugin_dir = repo_dir / "skills"
-    errors, warnings = [], []
 
-    for target in (repo_dir, plugin_dir):
-        report = validate(target)
-        if report is None:
-            return 1
-        found_errors, found_warnings = problems(report)
+    marketplace = validate(repo_dir)
+    plugin = validate(plugin_dir)
+    if marketplace is None or plugin is None:
+        return 1
+    frontmatter = check_frontmatter(plugin_dir)
+    if frontmatter is None:
+        return 1
+    errors, warnings = [], []
+    for found_errors, found_warnings in (problems(marketplace), problems(plugin), frontmatter):
         errors += found_errors
         warnings += found_warnings
-        if target == plugin_dir:
-            provided = (report.get("provides") or {}).get("skills", [])
-            errors += [
-                f"{plugin_dir}: the plugin no longer provides {skill}"
-                for skill in REQUIRED_SKILLS
-                if skill not in provided
-            ]
-
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp = Path(tmp).resolve()
-        for folder in skill_folders(plugin_dir):
-            shutil.copytree(folder, tmp / "skills" / folder.name)
-        report = validate(tmp)
-        if report is None:
-            return 1
-        found_errors, found_warnings = problems(report, with_directory=False)
-        prefix = f"{tmp}/skills/"
-        errors += [line.replace(prefix, f"{plugin_dir}/") for line in found_errors]
-        warnings += [line.replace(prefix, f"{plugin_dir}/") for line in found_warnings]
+    provided = (plugin.get("provides") or {}).get("skills", [])
+    errors += [
+        f"{relative_to_cwd(plugin_dir)}: the plugin no longer provides {skill}"
+        for skill in REQUIRED_SKILLS
+        if skill not in provided
+    ]
 
     for line in warnings:
         print(f"warning: {line}")
@@ -120,6 +149,13 @@ def main(argv):
         return 1
     print(f"Plugin and marketplace valid, {len(warnings)} warning(s)")
     return 0
+
+
+def relative_to_cwd(path):
+    try:
+        return path.relative_to(Path.cwd().resolve())
+    except ValueError:
+        return path
 
 
 if __name__ == "__main__":

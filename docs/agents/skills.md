@@ -6,14 +6,8 @@ because `claude plugin eval` reads cases only from below the plugin root.
 ## Adding a skill
 
 List the skill's folder in `skills` in `skills/.claude-plugin/plugin.json`. The manifest names skill folders, not the
-plugin root, so `evals/` isn't loaded as a skill.
-
-## Checks
-
-Run `python3 scripts/check_skills.py` before pushing; CI runs it on every pull request and push to `main`. It checks
-relative links and runs `claude plugin validate` on both manifests and every skill's frontmatter, so it needs the Claude
-Code CLI but no sign-in. Errors fail it; warnings don't. Renaming or moving a skill fails it too: update
-`REQUIRED_SKILLS` in `scripts/check_plugin.py` when you add or rename one.
+plugin root, so `evals/` isn't loaded as a skill. Add its full name, such as `bdd-skills:bdd-discovery`, to
+`REQUIRED_SKILLS` in `scripts/check_plugin.py`, so CI fails if it's later renamed or moved.
 
 ## Evals
 

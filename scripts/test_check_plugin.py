@@ -55,7 +55,7 @@ class CheckPluginTest(unittest.TestCase):
         tmp = Path(self._tmp.name)
         self.repo = tmp.resolve() / "repo"
         self.write(".claude-plugin/marketplace.json", "{}")
-        self.write("skills/.claude-plugin/plugin.json", "{}")
+        self.write("skills/.claude-plugin/plugin.json", '{"skills": ["./bdd-discovery"]}')
         self.write("skills/bdd-discovery/SKILL.md", "---\nname: bdd-discovery\n---\n")
         self.fake = tmp / "claude"
         self.fake.write_text(FAKE_CLAUDE.format(python=sys.executable))
@@ -160,6 +160,31 @@ class CheckPluginTest(unittest.TestCase):
         components = [call for call in self.calls() if call["skills"] is not None]
         self.assertEqual([call["skills"] for call in components], [["bdd-discovery"]])
         self.assertFalse(Path(components[0]["args"][2]).exists(), "the copy is removed")
+
+    def test_skill_folders_listed_in_plugin_json_are_the_ones_validated(self):
+        self.write("skills/.claude-plugin/plugin.json", '{"skills": ["./nested/listed"]}')
+        self.write("skills/nested/listed/SKILL.md", "---\nname: listed\n---\n")
+
+        self.run_checker()
+
+        components = [call for call in self.calls() if call["skills"] is not None]
+        self.assertEqual([call["skills"] for call in components], [["listed"]])
+
+    def test_directory_findings_other_than_notes_are_reported(self):
+        self.reports["plugin"] = ok_report(
+            directory={
+                "findings": [
+                    {"severity": "error", "file": "README.md", "message": "README missing"},
+                    {"severity": "note", "file": "x", "message": "just a note"},
+                ]
+            },
+        )
+
+        result = self.run_checker()
+
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("README missing", result.stdout)
+        self.assertNotIn("just a note", result.stdout)
 
     def test_missing_required_skill_fails_and_names_it(self):
         self.reports["plugin"] = ok_report(provides={"skills": ["bdd-skills:other"]})

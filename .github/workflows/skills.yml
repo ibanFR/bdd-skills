@@ -22,6 +22,7 @@ env:
   # Pinned so a new CLI release can't turn the check red on its own. Raise it
   # by hand, in a pull request that shows the check still passes.
   CLAUDE_CODE_VERSION: 2.1.337
+  DISABLE_AUTOUPDATER: 1
 
 jobs:
   check-skills:

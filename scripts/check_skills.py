@@ -12,11 +12,11 @@ import check_plugin
 import check_skill_links
 
 
-def main():
-    links = check_skill_links.main(["check_skill_links.py"])
-    plugin = check_plugin.main(["check_plugin.py"])
+def main(argv):
+    links = check_skill_links.main(argv[:1])
+    plugin = check_plugin.main(argv[:1])
     return 1 if links or plugin else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv))
