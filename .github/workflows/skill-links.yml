@@ -1,0 +1,34 @@
+# Fails a pull request when a relative link in a skill (SKILL.md or one of its
+# references) does not resolve to a file. Run the same check locally with:
+#
+#   python3 scripts/check_skill_links.py
+#
+# No path filter on purpose: if this becomes a required status check, a check
+# skipped by a path filter never reports, which would block unrelated pull
+# requests.
+
+name: skill-links
+
+on:
+  pull_request:
+  push:
+    branches: ['main']
+
+permissions:
+  contents: read
+
+jobs:
+  check-skill-links:
+    name: check-skill-links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Test the link checker
+        run: python3 -m unittest discover scripts
+
+      - name: Check skill links
+        run: python3 scripts/check_skill_links.py

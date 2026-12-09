@@ -8,3 +8,8 @@ references it loads on demand.
 - `skills/LICENSE` copies the root `LICENSE`.
 - `skills/NOTICE` is the root `NOTICE` reworded for the plugin. Credits for anything under `skills/` go in both.
   Credits for files that don't ship, such as the site's, go only in the root `NOTICE`.
+
+## Links
+
+Every relative link in a skill must resolve to a file. Check with `python3 scripts/check_skill_links.py`; the
+`check-skill-links` job runs it on every pull request.
