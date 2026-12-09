@@ -44,7 +44,10 @@ jobs:
         # at the binary in the runner's platform package instead.
         run: |
           npm install --global --ignore-scripts "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
-          echo "CLAUDE=$(npm root --global)/@anthropic-ai/claude-code-linux-x64/claude" >> "$GITHUB_ENV"
+          cli="$(npm root --global)/@anthropic-ai/claude-code"
+          claude="$cli/node_modules/@anthropic-ai/claude-code-linux-x64/claude"
+          "$claude" --version
+          echo "CLAUDE=$claude" >> "$GITHUB_ENV"
 
       - name: Check skills
         run: python3 scripts/check_skills.py

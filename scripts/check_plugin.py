@@ -126,8 +126,10 @@ def main(argv):
     plugin_dir = repo_dir / "skills"
 
     marketplace = validate(repo_dir)
+    if marketplace is None:
+        return 1
     plugin = validate(plugin_dir)
-    if marketplace is None or plugin is None:
+    if plugin is None:
         return 1
     frontmatter = check_frontmatter(plugin_dir)
     if frontmatter is None:
