@@ -1,8 +1,7 @@
 # Skills
 
 `skills/` is the plugin root and the only folder that ships: one folder per skill, plus `evals/`. `evals/` ships
-because `claude plugin eval` reads cases only from below the plugin root; before moving it or stripping it from
-releases, read [ADR 0001](../adr/0001-eval-suite-ships-with-the-plugin.md).
+because `claude plugin eval` reads cases only from below the plugin root.
 
 ## Adding a skill
 
