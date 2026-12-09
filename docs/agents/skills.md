@@ -16,8 +16,11 @@ instead of the whole plugin root, so `evals/` is not loaded as a skill.
 - Graders judge behaviour: a pass holds under any phrasing of the same response.
 - Run the suite from the repo root with `claude plugin eval skills --trust-plugin`; without the flag, the first run
   stops to ask you to trust the plugin.
-- Leave `arm` off each case's `skill-used` grader: it then runs with the plugin only and reports whether the skill
-  fired, and the baseline difference compares the behaviour graders alone.
+- Set `arm: both` on each case's `skill-used` grader, so a run where the skill isn't used fails. Without it, a
+  `tool_used: Skill` grader is only a plugin-fired indicator and doesn't count toward the score.
+- The baseline always fails `skill-used`, so the reported score difference includes one grader that only says the
+  skill ran. When reporting results, also give the difference on the behaviour graders alone, from the per-grader
+  verdicts in the report.
 
 ## Licence and credits
 
