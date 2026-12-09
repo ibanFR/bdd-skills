@@ -37,6 +37,10 @@ _Avoid_: Specification
 The piece of work under discussion in one Example Mapping session.
 _Avoid_: Ticket, feature
 
+**Example Map**:
+The cards one Example Mapping session lays out for a story, each example placed under the rule it illustrates.
+"Map" alone means the same.
+
 **Rule**:
 An abstract statement of one aspect of a story's behaviour, summarising a group of examples.
 _Avoid_: Business rule, acceptance criterion, requirement
