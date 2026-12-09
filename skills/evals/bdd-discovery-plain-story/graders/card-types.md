@@ -8,7 +8,7 @@ PASS if the response contains these four Example Mapping card types, under any h
 - the story under discussion;
 - rules, each stating one aspect of the story's behaviour in general terms;
 - examples, each a concrete case;
-- questions recording unknowns or open decisions.
+- questions or assumptions recording unknowns or open decisions.
 
 New stories for behaviour sliced out of scope are optional: a map without them can still pass.
 
