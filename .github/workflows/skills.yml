@@ -6,8 +6,7 @@
 #   python3 scripts/check_plugin.py    # needs the Claude Code CLI
 #
 # Once those pass, runs the eval suite and uploads its report as the
-# eval-report artifact. The evals need the CLAUDE_CODE_OAUTH_TOKEN repository
-# secret, made with `claude setup-token` from a Pro or Max subscription;
+# eval-report artifact. The evals need the ANTHROPIC_API_KEY repository secret;
 # without it they are skipped and the run summary says so. Run them locally
 # with:
 #
@@ -80,19 +79,19 @@ jobs:
       - name: Check for the model credential
         id: check
         env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+          if [ -n "$ANTHROPIC_API_KEY" ]; then
             echo "available=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           echo "available=false" >> "$GITHUB_OUTPUT"
-          echo "::notice title=Evals skipped::The CLAUDE_CODE_OAUTH_TOKEN secret is missing, so the eval job is skipped."
+          echo "::notice title=Evals skipped::The ANTHROPIC_API_KEY secret is missing, so the eval job is skipped."
           cat >> "$GITHUB_STEP_SUMMARY" <<'SUMMARY'
           ## Evals skipped: model credential missing
 
-          The `CLAUDE_CODE_OAUTH_TOKEN` repository secret isn't available to this run, so `run-evals` was skipped.
-          Pull requests from forks and from Dependabot never get repository secrets. Run the evals locally with
+          The `ANTHROPIC_API_KEY` repository secret isn't available to this run, so `run-evals` was skipped. Pull
+          requests from forks and from Dependabot never get repository secrets. Run the evals locally with
           `claude plugin eval skills --trust-plugin`.
           SUMMARY
 
@@ -122,7 +121,7 @@ jobs:
         # repository. The no-plugin baseline (--ablation with-without) runs too.
         # The CLI exits non-zero when a case scores below --threshold (1.0).
         env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           claude plugin eval skills \
             --trust-plugin \
