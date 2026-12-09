@@ -15,8 +15,8 @@ plugin root, so `evals/` isn't loaded as a skill. Add its full name, such as `bd
 - Graders judge behaviour: a pass holds under any phrasing of the same response.
 - Run from the repo root with `claude plugin eval skills --trust-plugin`; the flag answers the trust prompt.
 - CI runs them in the `run-evals` job of `.github/workflows/skills.yml`, after `check-skills` passes, with the
-  `ANTHROPIC_API_KEY` repository secret. Without the secret the job is skipped. Each run's report is the `eval-report`
-  artifact.
+  `CLAUDE_CODE_OAUTH_TOKEN` repository secret, made with `claude setup-token`. Without the secret the job is skipped.
+  Each run's report is the `eval-report` artifact.
 - Set `arm: both` on each case's `skill-used` grader. Without it, a `tool_used: Skill` grader is unscored, so the case
   passes even when the skill never fires.
 - The baseline always fails `skill-used`, so report the score difference on the behaviour graders alone next to the
