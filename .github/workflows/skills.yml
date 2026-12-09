@@ -5,6 +5,13 @@
 #   python3 scripts/check_skill_links.py
 #   python3 scripts/check_plugin.py    # needs the Claude Code CLI
 #
+# Once those pass, runs the eval suite and uploads its report as the
+# eval-report artifact. The evals need the ANTHROPIC_API_KEY repository secret;
+# without it they are skipped and the run summary says so. Run them locally
+# with:
+#
+#   claude plugin eval skills --trust-plugin
+#
 # No path filter on purpose: if this becomes a required status check, a check
 # skipped by a path filter never reports, which would block unrelated pull
 # requests.
@@ -59,3 +66,76 @@ jobs:
         # Runs even when the link check fails, so one run reports both.
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: python3 scripts/check_plugin.py
+
+  # Decides whether the evals can run. A job's `if` can't read secrets, so this
+  # job reads the secret and the eval job is skipped on its output. Pull
+  # requests from forks, and Dependabot's, get no repository secrets.
+  eval-credential:
+    name: eval-credential
+    runs-on: ubuntu-latest
+    outputs:
+      available: ${{ steps.check.outputs.available }}
+    steps:
+      - name: Check for the model credential
+        id: check
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "available=false" >> "$GITHUB_OUTPUT"
+          echo "::notice title=Evals skipped::The ANTHROPIC_API_KEY secret is missing, so the eval job is skipped."
+          cat >> "$GITHUB_STEP_SUMMARY" <<'SUMMARY'
+          ## Evals skipped: model credential missing
+
+          The `ANTHROPIC_API_KEY` repository secret isn't available to this run, so `run-evals` was skipped. Pull
+          requests from forks and from Dependabot never get repository secrets. Run the evals locally with
+          `claude plugin eval skills --trust-plugin`.
+          SUMMARY
+
+  run-evals:
+    name: run-evals
+    needs: [check-skills, eval-credential]
+    if: ${{ needs.eval-credential.outputs.available == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Install the Claude Code CLI
+        # Same install as check-skills. The binary's folder goes on PATH too,
+        # in case the eval runner starts its agent runs as `claude`.
+        run: |
+          npm install --global --ignore-scripts "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+          cli="$(npm root --global)/@anthropic-ai/claude-code"
+          bin="$cli/node_modules/@anthropic-ai/claude-code-linux-x64"
+          "$bin/claude" --version
+          echo "$bin" >> "$GITHUB_PATH"
+
+      - name: Run the evals
+        # --trust-plugin answers the trust prompt: CI evaluates its own
+        # repository. The baseline arm (--ablation with-without) runs too, and
+        # the CLI exits non-zero when any case scores below 1.0.
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          claude plugin eval skills \
+            --trust-plugin \
+            --ablation with-without \
+            --no-publish \
+            --output-dir eval-report \
+            --report eval-report/report.html \
+            --json eval-report/result.json
+
+      - name: Upload the eval report
+        # Uploaded on failure too, so a failed case can be read.
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: eval-report
+          path: eval-report/
+          if-no-files-found: warn
