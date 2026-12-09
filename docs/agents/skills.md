@@ -1,26 +1,23 @@
 # Skills
 
-`skills/` is the plugin root and the only folder that ships. It holds one folder per skill, each a `SKILL.md` plus
-the references it loads on demand, and `evals/`, the plugin's eval suite. `evals/` ships on purpose: see
-[ADR 0001](../adr/0001-eval-suite-ships-with-the-plugin.md).
+`skills/` is the plugin root and the only folder that ships: one folder per skill, plus `evals/`. `evals/` ships
+because `claude plugin eval` reads cases only from below the plugin root; before moving it or stripping it from
+releases, read [ADR 0001](../adr/0001-eval-suite-ships-with-the-plugin.md).
 
 ## Adding a skill
 
-List the new skill's folder in `skills` in `skills/.claude-plugin/plugin.json`. The manifest names each skill folder
-instead of the whole plugin root, so `evals/` is not loaded as a skill.
+List the skill's folder in `skills` in `skills/.claude-plugin/plugin.json`. The manifest names skill folders, not the
+plugin root, so `evals/` isn't loaded as a skill.
 
 ## Evals
 
-- One case per scenario under `skills/evals/`, its folder named after the skill it exercises:
-  `<skill>-<scenario>/`, with a `prompt.md` and `graders/`.
+- One case per scenario, in a folder named `<skill>-<scenario>/`.
 - Graders judge behaviour: a pass holds under any phrasing of the same response.
-- Run the suite from the repo root with `claude plugin eval skills --trust-plugin`; without the flag, the first run
-  stops to ask you to trust the plugin.
-- Set `arm: both` on each case's `skill-used` grader, so a run where the skill isn't used fails. Without it, a
-  `tool_used: Skill` grader is only a plugin-fired indicator and doesn't count toward the score.
-- The baseline always fails `skill-used`, so the reported score difference includes one grader that only says the
-  skill ran. When reporting results, also give the difference on the behaviour graders alone, from the per-grader
-  verdicts in the report.
+- Run from the repo root with `claude plugin eval skills --trust-plugin`; the flag answers the trust prompt.
+- Set `arm: both` on each case's `skill-used` grader. Without it, a `tool_used: Skill` grader is unscored, so the case
+  passes even when the skill never fires.
+- The baseline always fails `skill-used`, so report the score difference on the behaviour graders alone next to the
+  overall one.
 
 ## Licence and credits
 
