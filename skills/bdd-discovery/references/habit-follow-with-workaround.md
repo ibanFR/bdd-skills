@@ -1,18 +1,11 @@
 # Follow with a workaround
 
 Walk every question and ask "is there a temporary workaround?" Invent
-an example of the answer, then give it a rule:
+an example of the answer, and file it by step 3 of How to Run It.
 
-1. Name the behaviour the workaround's outcome turns on.
-2. When an existing rule states that behaviour, put the workaround
-   under it.
-3. Otherwise draft a rule that states the behaviour the workaround
-   assumes, and put the workaround under that new rule.
-
-Done when every question has been walked and every workaround sits
-under the rule it spotlights. The workaround keeps the behaviour on the
-map while the question waits for its owner, so the question stays on
-the list of red cards.
+Done when every question has been walked and its workaround is filed.
+The workaround keeps the behaviour on the map while the question waits
+for its owner, so the question stays on the list of red cards.
 
 ## Example
 
