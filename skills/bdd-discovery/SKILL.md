@@ -54,7 +54,6 @@ Cards:
 4. Capture uncertainty as questions, in their own section; do not solve
    everything in the session.
 5. Capture tangents or large discoveries as new stories.
-6. Done when no rule, example or question fails its checks under Discovery Habits.
 
 ## Discovery Habits
 
