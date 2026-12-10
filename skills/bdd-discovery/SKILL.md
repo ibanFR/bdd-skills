@@ -34,7 +34,7 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
    stated correctly.
 3. Put each example under the rule it illustrates.
 4. Capture uncertainty as questions; do not solve everything in the session.
-   Record a workaround for a parked question as an example under the rule it illustrates.
+   Record a workaround for a parked question as an example in its rule's section, naming the question it stands in for.
 5. Capture tangents or large discoveries as new stories.
 6. Done when no rule, example or question fails its checks under Discovery Habits.
 

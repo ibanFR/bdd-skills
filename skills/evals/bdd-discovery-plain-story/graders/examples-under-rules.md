@@ -4,8 +4,9 @@ type: llm
 
 Judge the layout of the map, not the wording or quality of its cards.
 
-A rule's section is the rule and the example cards nested beneath it. It ends at the next rule or at the first
-section that is not a rule, such as questions, new stories or closing notes.
+A rule's section is the rule and the cards nested beneath it, including any question cards about that rule. It
+ends at the next rule or at the first section that is not a rule, such as questions, new stories or closing notes.
+An example that follows a question card inside a rule's section is still in that rule's section.
 
 PASS if every example card sits in a rule's section, so a reader can tell which rule it belongs to.
 
