@@ -24,5 +24,6 @@ least one:
 ## Follow with a workaround
 
 After parking a hard question, ask "is there a temporary workaround?"
-and capture the answer as an example. Capturing a workaround keeps the
-behaviour on the table while the question is parked.
+and capture the answer as an example: a green card under the rule it
+illustrates. Capturing a workaround keeps the behaviour on the table
+while the question is parked.
