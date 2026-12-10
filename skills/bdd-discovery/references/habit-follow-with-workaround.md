@@ -13,16 +13,17 @@ question it stands in for. The question stays on the list of red cards.
 ```markdown
 ## Rule 1: A member can renew a loan they currently hold
 
-- **The one where Ana renews before the due date**
+1.1 **The one where Ana renews before the due date**
   - Ana's copy of *Educated* is due on 15 December.
   - On 10 December she renews it online.
   - Her new due date is 5 January.
-- **Workaround for Q1: The one where Tom's book is overdue**
+
+1.2 Workaround for Q1: **The one where Tom's book is overdue**
   - Tom's copy of *Dune* was due on 5 December.
   - On 10 December he tries to renew it online.
   - The renewal is refused, and he is sent to the library desk.
 
-## Questions (red)
+## Questions
 
 1. **Overdue books:** Can an overdue book be renewed? Does it carry a fine, or is it refused outright?
    *Owner: library operations.*
