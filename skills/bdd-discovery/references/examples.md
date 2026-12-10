@@ -14,10 +14,8 @@ Check every example you suggest or review against every check below:
   and outcome go in the steps.
 - **Told in steps**: two to four short ones: the situation, what the
   actor does with concrete values, and the outcome.
-- **Focused on one rule**: it will inevitably *use* other rules, but
-  its phrasing puts one rule under the spotlight. A successful address
-  change uses a valid address, yet is written to direct attention to
-  the order state. An example that illustrates several rules gets split.
+- **Focused on one rule**: it spotlights the rule it sits under, and
+  holds only the details that rule's behaviour needs.
 - **Concrete**: named personas, actual addresses, real states, amounts,
   dates. Concreteness makes disagreement visible; a placeholder lets two
   people nod at different meanings.

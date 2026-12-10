@@ -61,6 +61,8 @@ Cards:
   glossary's terms, else the stakeholders' words.
 - **One rule per distinct condition or decision**: check every rule against `rules.md`.
 - **Keep examples rough but concrete**: check every example against `examples.md`.
+- **Split an example that illustrates several rules**: walk every example through
+  [`references/habit-split-example.md`](references/habit-split-example.md).
 - **Treat red cards as progress**: check every red card against `questions.md`.
 - **Follow with a workaround**: walk every question through
   [`references/habit-follow-with-workaround.md`](references/habit-follow-with-workaround.md).
