@@ -13,7 +13,9 @@ plugin root, so `evals/` isn't loaded as a skill. Add its full name, such as `bd
 
 - One case per scenario, in a folder named `<skill>-<scenario>/`.
 - Graders judge behaviour: a pass holds under any phrasing of the same response.
-- Run from the repo root with `claude plugin eval skills --trust-plugin`; the flag answers the trust prompt.
+- Run from the repo root with `claude plugin eval skills --trust-plugin --ablation none`. `--trust-plugin` answers
+  the trust prompt; `--ablation none` skips the no-plugin baseline, which CI still runs. See
+  [ADR 0003](../adr/0003-local-evals-skip-the-no-plugin-baseline.md).
 - Before pushing a change under `skills/`, run the evals and check every case passes. CI runs them too, but only
   after the push.
 - CI runs them in the `run-evals` job of `.github/workflows/skills.yml`, after `check-skills` passes, with the

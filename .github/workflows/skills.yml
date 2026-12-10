@@ -10,7 +10,7 @@
 # secret, made with `claude setup-token`; without it they are skipped and the
 # run summary says so. Run them locally with:
 #
-#   claude plugin eval skills --trust-plugin
+#   claude plugin eval skills --trust-plugin --ablation none
 #
 # No path filter on purpose: if this becomes a required status check, a check
 # skipped by a path filter never reports, which would block unrelated pull
@@ -89,7 +89,7 @@ jobs:
 
           The `CLAUDE_CODE_OAUTH_TOKEN` repository secret isn't available to this run, so `run-evals` was skipped.
           Pull requests from forks and from Dependabot never get repository secrets. Run the evals locally with
-          `claude plugin eval skills --trust-plugin`.
+          `claude plugin eval skills --trust-plugin --ablation none`.
           SUMMARY
 
   run-evals:
