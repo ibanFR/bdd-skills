@@ -47,25 +47,15 @@ your project, what it produces, and what its words mean in the [Glossary](https:
 
 ## Update
 
-### Claude Code plugin
-
-Refresh the marketplace, then update the plugin, from a terminal:
+From a terminal, refresh the marketplace and update the plugin, then restart Claude Code:
 
 ```bash
 claude plugin marketplace update ibanfr-bdd-skills
 claude plugin update bdd-skills@ibanfr-bdd-skills
 ```
 
-Restart Claude Code to load the new version.
-
-### Manual copy
-
-Pull the latest changes and copy the skill folder again:
-
-```bash
-git -C bdd-skills pull
-cp -R bdd-skills/skills/bdd-discovery ~/.claude/skills/
-```
+To update a skill folder you copied by hand, see
+[Install the skills](https://ibanfr.github.io/bdd-skills/how-to/install-the-skills/#update-a-copied-skill).
 
 ## Learn more about BDD
 

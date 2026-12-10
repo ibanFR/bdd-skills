@@ -26,6 +26,17 @@ In Claude Code, add the marketplace and install the plugin:
 The skills are then available as `/bdd-skills:<skill>`, for example `/bdd-skills:bdd-discovery`. Your agent also
 loads a skill on its own when the work matches the skill's description.
 
+### Update the plugin
+
+From a terminal, not inside Claude Code, refresh the marketplace and update the plugin:
+
+```bash
+claude plugin marketplace update ibanfr-bdd-skills
+claude plugin update bdd-skills@ibanfr-bdd-skills
+```
+
+Restart Claude Code to load the new version.
+
 ## By copying a skill folder
 
 Use this for agents that don't support Claude Code plugins, or to pin a copy you can edit. Each skill is a
@@ -47,5 +58,15 @@ loads.
    For a single project, copy it to `.claude/skills/` in that project instead. Other agents have their own skills
    directory; check their documentation.
 
-A copied skill is invoked by its folder name, for example `/bdd-discovery`. Pull the repository and copy the folder
-again to update it.
+A copied skill is invoked by its folder name, for example `/bdd-discovery`.
+
+### Update a copied skill
+
+Pull the latest changes and copy the skill folder again:
+
+```bash
+git -C bdd-skills pull
+cp -R bdd-skills/skills/bdd-discovery ~/.claude/skills/
+```
+
+Copy it to the same directory you installed it in.
