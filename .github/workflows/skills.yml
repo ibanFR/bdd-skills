@@ -53,6 +53,8 @@ jobs:
         if: ${{ !cancelled() }}
         # Validation needs no sign-in, so the job needs no secrets.
         uses: $/.github/actions/install-claude-code
+        with:
+          version: ${{ env.CLAUDE_CODE_VERSION }}
 
       - name: Validate the plugin
         # Runs even when the link check fails, so one run reports both.
@@ -100,6 +102,8 @@ jobs:
 
       - name: Install the Claude Code CLI
         uses: $/.github/actions/install-claude-code
+        with:
+          version: ${{ env.CLAUDE_CODE_VERSION }}
 
       - name: Run the evals
         # --trust-plugin answers the trust prompt: CI evaluates its own

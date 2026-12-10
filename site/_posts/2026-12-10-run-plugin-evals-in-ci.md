@@ -20,11 +20,11 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
 - Claude Code v2.1.269 or later on your machine.
 - A Claude plan that can create a token: Pro, Max, Ultra, Team or Enterprise. Step 2 covers the token. Step 3
   covers the API key option.
-- Permission to manage the repository's Actions secrets and to edit `.github/workflows/`.
+- Permission to manage the repository's Actions secrets and to edit `.github/`.
 - The GitHub CLI, `gh`, signed in to the repository.
 - `jq`, to read the report in [Check it worked](#check-it-worked).
-- Step 5 runs this repository's own scripts in `scripts/`. Replace them with your own checks before you use
-  step 5 in another repository.
+- Step 6 runs this repository's own scripts in `scripts/`. Replace them with your own checks before you use
+  step 6 in another repository.
 
 ## Steps
 
@@ -63,7 +63,7 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
    token with `--body`, because it can stay in your shell history.
 
    Using an API key instead is untested in this repository. Store the key as `ANTHROPIC_API_KEY` in this step,
-   then rename `CLAUDE_CODE_OAUTH_TOKEN` in all four places listed in step 6 and in step 7. Rename them together.
+   then rename `CLAUDE_CODE_OAUTH_TOKEN` in all four places listed in step 7 and in step 8. Rename them together.
    Keep one credential. When both are set, the API key is used, even if you're logged in with a subscription.
    An API key bills your API account. The OAuth token counts against your plan's limits.
 
@@ -90,7 +90,49 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
    There is no `paths:` filter, because a check that a path filter skips stays Pending and blocks merges once
    it's required.
 
-5. **Add the validation job.** It needs no secret. Write `jobs:` on its own line first, then add this job under it.
+5. **Add the install action.** Both jobs install the CLI the same way, so the install lives in one composite
+   action. Save this as `.github/actions/install-claude-code/action.yml`:
+
+   {% raw %}
+   ```yaml
+   name: Install the Claude Code CLI
+   description: >-
+     Installs the Claude Code CLI at the given version and puts the native binary
+     on PATH.
+   inputs:
+     version:
+       description: The Claude Code CLI version to install, such as 2.1.337.
+       required: true
+   runs:
+     using: composite
+     steps:
+       - name: Install the Claude Code CLI
+         # Package scripts are skipped, so the postinstall that copies the native
+         # binary over bin/claude.exe never runs. The binary's folder goes on
+         # PATH instead, so `claude` runs the native binary, not the placeholder.
+         # A composite action doesn't enforce `required`, so an empty version
+         # fails here instead of installing an unpinned CLI.
+         shell: bash
+         env:
+           VERSION: ${{ inputs.version }}
+         run: |
+           if [ -z "$VERSION" ]; then
+             echo "::error title=No CLI version::The version input is empty, so the CLI would be unpinned."
+             exit 1
+           fi
+           npm install --global --ignore-scripts "@anthropic-ai/claude-code@${VERSION}"
+           cli="$(npm root --global)/@anthropic-ai/claude-code"
+           bin_dir="$cli/node_modules/@anthropic-ai/claude-code-linux-x64"
+           "$bin_dir/claude" --version
+           echo "$bin_dir" >> "$GITHUB_PATH"
+   ```
+   {% endraw %}
+
+   Each job calls it after its checkout step with `uses: ./.github/actions/install-claude-code`, passing
+   `CLAUDE_CODE_VERSION` as `version`. A local action is read from the checked-out repository, so the checkout
+   must come first. With `claude` on `PATH`, the next steps run the native binary.
+
+6. **Add the validation job.** It needs no secret. Write `jobs:` on its own line first, then add this job under it.
 
    {% raw %}
    ```yaml
@@ -112,16 +154,10 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
          - name: Install the Claude Code CLI
            id: install
            if: ${{ !cancelled() }}
-           # Validation needs no sign-in, so the job needs no secrets. Package
-           # scripts are skipped, so the postinstall that copies the native
-           # binary over bin/claude.exe never runs: check_plugin.py is pointed
-           # at the binary in the runner's platform package instead.
-           run: |
-             npm install --global --ignore-scripts "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
-             cli="$(npm root --global)/@anthropic-ai/claude-code"
-             claude="$cli/node_modules/@anthropic-ai/claude-code-linux-x64/claude"
-             "$claude" --version
-             echo "CLAUDE=$claude" >> "$GITHUB_ENV"
+           # Validation needs no sign-in, so the job needs no secrets.
+           uses: ./.github/actions/install-claude-code
+           with:
+             version: ${{ env.CLAUDE_CODE_VERSION }}
 
          - name: Validate the plugin
            # Runs even when the link check fails, so one run reports both.
@@ -139,7 +175,7 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
    We saw validation run on a runner without signing in. Anthropic's docs don't say so, so check it on yours
    before you rely on it.
 
-6. **Add the credential gate.** Add this next. It decides whether the eval job runs.
+7. **Add the credential gate.** Add this next. It decides whether the eval job runs.
 
    {% raw %}
    ```yaml
@@ -183,7 +219,7 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
    and the notice and summary text. Rename them together. A partial rename makes the gate read an empty value
    and report the credential as missing, with no error.
 
-7. **Add the eval job.** Add this after the gate.
+8. **Add the eval job.** Add this after the gate.
 
    {% raw %}
    ```yaml
@@ -199,14 +235,9 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
              persist-credentials: false
 
          - name: Install the Claude Code CLI
-           # Same install as check-skills, but the binary's folder goes on PATH so
-           # `claude` runs the native binary, not the bin/claude.exe placeholder.
-           run: |
-             npm install --global --ignore-scripts "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
-             cli="$(npm root --global)/@anthropic-ai/claude-code"
-             bin_dir="$cli/node_modules/@anthropic-ai/claude-code-linux-x64"
-             "$bin_dir/claude" --version
-             echo "$bin_dir" >> "$GITHUB_PATH"
+           uses: ./.github/actions/install-claude-code
+           with:
+             version: ${{ env.CLAUDE_CODE_VERSION }}
 
          - name: Run the evals
            # --trust-plugin answers the trust prompt: CI evaluates its own
@@ -238,7 +269,7 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
    | `--no-publish` | Keeps the report local. Without it, the CLI publishes the report to claude.ai when the account supports it. |
    | `--output-dir`, `--report`, `--json` | Where the report files go. Put the target before `--json`, and give `--json` a `.json` path. |
 
-8. **Upload the report.** Add this as the last step of `run-evals`.
+9. **Upload the report.** Add this as the last step of `run-evals`.
 
    {% raw %}
    ```yaml
@@ -257,16 +288,16 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
    `always()` runs the step whatever happened before it. `warn` means a run with no report logs a warning instead of failing again. Artifacts
    are kept as long as your repository settings allow, at most 90 days.
 
-9. **Read a failed run.** Download the report, using the run ID from the run's URL:
+10. **Read a failed run.** Download the report, using the run ID from the run's URL:
 
-   ```bash
-   gh run download <run-id> -n eval-report
-   ```
+    ```bash
+    gh run download <run-id> -n eval-report
+    ```
 
-   You see an `eval-report` folder with `report.html`, `result.json` and `aggregate-result.json`. Open
-   `report.html` in a browser. Read `result.json` as shown in [Check it worked](#check-it-worked).
+    You see an `eval-report` folder with `report.html`, `result.json` and `aggregate-result.json`. Open
+    `report.html` in a browser. Read `result.json` as shown in [Check it worked](#check-it-worked).
 
-10. **Lock the action versions (optional).** The repository pins its actions in `.github/workflows/actions.lock`.
+11. **Lock the action versions (optional).** The repository pins its actions in `.github/workflows/actions.lock`.
     Generate yours with:
 
     ```bash

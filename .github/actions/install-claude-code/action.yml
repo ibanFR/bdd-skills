@@ -1,7 +1,11 @@
 name: Install the Claude Code CLI
 description: >-
-  Installs the Claude Code CLI at the workflow's CLAUDE_CODE_VERSION and puts
-  the native binary on PATH.
+  Installs the Claude Code CLI at the given version and puts the native binary
+  on PATH.
+inputs:
+  version:
+    description: The Claude Code CLI version to install, such as 2.1.337.
+    required: true
 runs:
   using: composite
   steps:
@@ -9,9 +13,17 @@ runs:
       # Package scripts are skipped, so the postinstall that copies the native
       # binary over bin/claude.exe never runs. The binary's folder goes on
       # PATH instead, so `claude` runs the native binary, not the placeholder.
+      # A composite action doesn't enforce `required`, so an empty version
+      # fails here instead of installing an unpinned CLI.
       shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
       run: |
-        npm install --global --ignore-scripts "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+        if [ -z "$VERSION" ]; then
+          echo "::error title=No CLI version::The version input is empty, so the CLI would be unpinned."
+          exit 1
+        fi
+        npm install --global --ignore-scripts "@anthropic-ai/claude-code@${VERSION}"
         cli="$(npm root --global)/@anthropic-ai/claude-code"
         bin_dir="$cli/node_modules/@anthropic-ai/claude-code-linux-x64"
         "$bin_dir/claude" --version

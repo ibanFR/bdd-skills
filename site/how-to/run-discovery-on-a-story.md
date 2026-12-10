@@ -36,7 +36,7 @@ The skill's inputs are under [What it reads]({{ site.baseurl }}/reference/skills
 
 2. Bring in the product and testing perspectives. The skill maps the story with the [Three Amigos]({{ site.baseurl }}/reference/glossary/#three-amigos): product, development and testing. If one of them can't join, capture the questions only they can answer.
 
-3. Let the agent park what nobody can settle now. For a hard question, answer its follow-up: is there a temporary workaround? The agent captures your answer as an example.
+3. Let the agent park what nobody can settle now. For every question, answer its follow-up: is there a temporary workaround? The agent captures your answer as an example.
 
 4. Read each card labelled "Assumption: …" and keep it visible until someone confirms it.
 
