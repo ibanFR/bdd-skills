@@ -7,9 +7,8 @@
 #
 # Once those pass, runs the eval suite and uploads its report as the
 # eval-report artifact. The evals need the CLAUDE_CODE_OAUTH_TOKEN repository
-# secret, made with `claude setup-token` from a Pro or Max subscription;
-# without it they are skipped and the run summary says so. Run them locally
-# with:
+# secret, made with `claude setup-token`; without it they are skipped and the
+# run summary says so. Run them locally with:
 #
 #   claude plugin eval skills --trust-plugin
 #
@@ -120,21 +119,22 @@ jobs:
       - name: Run the evals
         # --trust-plugin answers the trust prompt: CI evaluates its own
         # repository. The no-plugin baseline (--ablation with-without) runs too.
-        # The CLI exits non-zero when a case scores below --threshold (1.0).
+        # The CLI exits non-zero when a case scores below --threshold.
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           claude plugin eval skills \
             --trust-plugin \
             --ablation with-without \
+            --threshold 1.0 \
             --no-publish \
             --output-dir eval-report \
             --report eval-report/report.html \
             --json eval-report/result.json
 
       - name: Upload the eval report
-        # Uploaded on failure too, so a failed case can be read.
-        if: ${{ !cancelled() }}
+        # Uploaded on failure, timeout and cancel too, so a failed case can be read.
+        if: ${{ always() }}
         uses: actions/upload-artifact@v7.0.2
         with:
           name: eval-report

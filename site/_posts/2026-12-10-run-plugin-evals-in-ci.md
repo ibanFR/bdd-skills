@@ -211,13 +211,14 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
          - name: Run the evals
            # --trust-plugin answers the trust prompt: CI evaluates its own
            # repository. The no-plugin baseline (--ablation with-without) runs too.
-           # The CLI exits non-zero when a case scores below --threshold (1.0).
+           # The CLI exits non-zero when a case scores below --threshold.
            env:
              CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
            run: |
              claude plugin eval skills \
                --trust-plugin \
                --ablation with-without \
+               --threshold 1.0 \
                --no-publish \
                --output-dir eval-report \
                --report eval-report/report.html \
@@ -233,6 +234,7 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
    |---|---|
    | `--trust-plugin` | Answers the trust prompt. |
    | `--ablation with-without` | Adds a run without the plugin, as a baseline. |
+   | `--threshold 1.0` | Fails the run when a case scores below 1.0. 1.0 is the default; passing it keeps the gate when a CLI upgrade changes the default. |
    | `--no-publish` | Keeps the report local. Without it, the CLI publishes the report to claude.ai when the account supports it. |
    | `--output-dir`, `--report`, `--json` | Where the report files go. Put the target before `--json`, and give `--json` a `.json` path. |
 
@@ -241,8 +243,8 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
    {% raw %}
    ```yaml
          - name: Upload the eval report
-           # Uploaded on failure too, so a failed case can be read.
-           if: ${{ !cancelled() }}
+           # Uploaded on failure, timeout and cancel too, so a failed case can be read.
+           if: ${{ always() }}
            uses: actions/upload-artifact@v7.0.2
            with:
              name: eval-report
@@ -251,8 +253,8 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
    ```
    {% endraw %}
 
-   You see an `eval-report` artifact on the run page, even when the evals fail, because `!cancelled()` runs the
-   step after a failure. `warn` means a run with no report logs a warning instead of failing again. Artifacts
+   You see an `eval-report` artifact on the run page, even when the evals fail, time out or are cancelled, because
+   `always()` runs the step whatever happened before it. `warn` means a run with no report logs a warning instead of failing again. Artifacts
    are kept as long as your repository settings allow, at most 90 days.
 
 9. **Read a failed run.** Download the report, using the run ID from the run's URL:
@@ -336,7 +338,7 @@ checks. Check that before you depend on it.
 ## Before you rely on it
 
 - **Threshold.** Set `--threshold` to the score you need. The default 1.0 fails a run on any case below it.
-  Judges vary, so one judge vote can turn CI red. This repository uses the default.
+  Judges vary, so one judge vote can turn CI red. This repository passes 1.0.
 - **Models.** Pin `--model` and `--judge-model` in the eval command. The
   [plugin-evals docs](https://code.claude.com/docs/en/plugin-evals) pin both in their CI example. This
   repository doesn't yet, so its evals run on the default models.
