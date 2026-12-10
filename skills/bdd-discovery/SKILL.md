@@ -62,7 +62,7 @@ Cards:
 
 - **Use domain language, not implementation details**: the project
   glossary's terms, else the stakeholders' words.
-- **Follow with a workaround**: walk every question through
+- **Follow with a workaround**: once the questions are recorded, read
   [`references/habit-follow-with-workaround.md`](references/habit-follow-with-workaround.md).
 - **Split an example that illustrates several rules**: walk every example through
   [`references/habit-split-example.md`](references/habit-split-example.md).
