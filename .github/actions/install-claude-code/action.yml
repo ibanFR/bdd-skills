@@ -1,30 +1,26 @@
 name: Install the Claude Code CLI
 description: >-
-  Installs the Claude Code CLI at the given version and puts the native binary
-  on PATH.
-inputs:
-  version:
-    description: The Claude Code CLI version to install, such as 2.1.337.
-    required: true
+  Installs the Claude Code CLI pinned in this action's package-lock.json and
+  puts the native binary on PATH.
 runs:
   using: composite
   steps:
     - name: Install the Claude Code CLI
+      # The version is pinned in package.json and locked, with integrity
+      # hashes, in package-lock.json, so a new CLI release can't turn a check
+      # red on its own. Raise it by hand, in a pull request that shows the
+      # checks still pass. `npm ci` installs exactly what the lockfile names,
+      # into a folder outside the checkout.
+      #
       # Package scripts are skipped, so the postinstall that copies the native
       # binary over bin/claude.exe never runs. The binary's folder goes on
       # PATH instead, so `claude` runs the native binary, not the placeholder.
-      # A composite action doesn't enforce `required`, so an empty version
-      # fails here instead of installing an unpinned CLI.
       shell: bash
-      env:
-        VERSION: ${{ inputs.version }}
       run: |
-        if [ -z "$VERSION" ]; then
-          echo "::error title=No CLI version::The version input is empty, so the CLI would be unpinned."
-          exit 1
-        fi
-        npm install --global --ignore-scripts "@anthropic-ai/claude-code@${VERSION}"
-        cli="$(npm root --global)/@anthropic-ai/claude-code"
-        bin_dir="$cli/node_modules/@anthropic-ai/claude-code-linux-x64"
+        dir="$RUNNER_TEMP/claude-code"
+        mkdir -p "$dir"
+        cp "$GITHUB_ACTION_PATH/package.json" "$GITHUB_ACTION_PATH/package-lock.json" "$dir/"
+        npm ci --ignore-scripts --no-audit --no-fund --prefix "$dir"
+        bin_dir="$dir/node_modules/@anthropic-ai/claude-code-linux-x64"
         "$bin_dir/claude" --version
         echo "$bin_dir" >> "$GITHUB_PATH"

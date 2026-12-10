@@ -81,9 +81,7 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
      contents: read
 
    env:
-     # Pinned so a new CLI release can't turn the check red on its own. Raise it
-     # by hand, in a pull request that shows the check still passes.
-     CLAUDE_CODE_VERSION: 2.1.337
+     # The CLI version is pinned in .github/actions/install-claude-code.
      DISABLE_AUTOUPDATER: 1
    ```
 
@@ -91,46 +89,60 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
    it's required.
 
 5. **Add the install action.** Both jobs install the CLI the same way, so the install lives in one composite
-   action. Save this as `.github/actions/install-claude-code/action.yml`:
+   action, in `.github/actions/install-claude-code/`. The CLI version is pinned there and locked with integrity
+   hashes, so a new release can't change what CI runs. Save this as `package.json` in that folder:
 
-   {% raw %}
+   ```json
+   {
+     "private": true,
+     "description": "Pins the Claude Code CLI that CI installs. Raise the version by hand, then run `npm install --package-lock-only` here to update package-lock.json.",
+     "dependencies": {
+       "@anthropic-ai/claude-code": "2.1.337"
+     }
+   }
+   ```
+
+   From that folder, write the lockfile with:
+
+   ```bash
+   npm install --package-lock-only --ignore-scripts
+   ```
+
+   You see `package-lock.json` beside `package.json`. Commit both. Then save this as `action.yml` in the same
+   folder:
+
    ```yaml
    name: Install the Claude Code CLI
    description: >-
-     Installs the Claude Code CLI at the given version and puts the native binary
-     on PATH.
-   inputs:
-     version:
-       description: The Claude Code CLI version to install, such as 2.1.337.
-       required: true
+     Installs the Claude Code CLI pinned in this action's package-lock.json and
+     puts the native binary on PATH.
    runs:
      using: composite
      steps:
        - name: Install the Claude Code CLI
+         # The version is pinned in package.json and locked, with integrity
+         # hashes, in package-lock.json, so a new CLI release can't turn a check
+         # red on its own. Raise it by hand, in a pull request that shows the
+         # checks still pass. `npm ci` installs exactly what the lockfile names,
+         # into a folder outside the checkout.
+         #
          # Package scripts are skipped, so the postinstall that copies the native
          # binary over bin/claude.exe never runs. The binary's folder goes on
          # PATH instead, so `claude` runs the native binary, not the placeholder.
-         # A composite action doesn't enforce `required`, so an empty version
-         # fails here instead of installing an unpinned CLI.
          shell: bash
-         env:
-           VERSION: ${{ inputs.version }}
          run: |
-           if [ -z "$VERSION" ]; then
-             echo "::error title=No CLI version::The version input is empty, so the CLI would be unpinned."
-             exit 1
-           fi
-           npm install --global --ignore-scripts "@anthropic-ai/claude-code@${VERSION}"
-           cli="$(npm root --global)/@anthropic-ai/claude-code"
-           bin_dir="$cli/node_modules/@anthropic-ai/claude-code-linux-x64"
+           dir="$RUNNER_TEMP/claude-code"
+           mkdir -p "$dir"
+           cp "$GITHUB_ACTION_PATH/package.json" "$GITHUB_ACTION_PATH/package-lock.json" "$dir/"
+           npm ci --ignore-scripts --no-audit --no-fund --prefix "$dir"
+           bin_dir="$dir/node_modules/@anthropic-ai/claude-code-linux-x64"
            "$bin_dir/claude" --version
            echo "$bin_dir" >> "$GITHUB_PATH"
    ```
-   {% endraw %}
 
-   Each job calls it after its checkout step with `uses: ./.github/actions/install-claude-code`, passing
-   `CLAUDE_CODE_VERSION` as `version`. A local action is read from the checked-out repository, so the checkout
-   must come first. With `claude` on `PATH`, the next steps run the native binary.
+   Each job calls it after its checkout step with `uses: ./.github/actions/install-claude-code`. A local action
+   is read from the checked-out repository, so the checkout must come first. With `claude` on `PATH`, the next
+   steps run the native binary. To raise the version, change it in `package.json` and write the lockfile again.
 
 6. **Add the validation job.** It needs no secret. Write `jobs:` on its own line first, then add this job under it.
 
@@ -156,8 +168,6 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
            if: ${{ !cancelled() }}
            # Validation needs no sign-in, so the job needs no secrets.
            uses: ./.github/actions/install-claude-code
-           with:
-             version: ${{ env.CLAUDE_CODE_VERSION }}
 
          - name: Validate the plugin
            # Runs even when the link check fails, so one run reports both.
@@ -236,8 +246,6 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
 
          - name: Install the Claude Code CLI
            uses: ./.github/actions/install-claude-code
-           with:
-             version: ${{ env.CLAUDE_CODE_VERSION }}
 
          - name: Run the evals
            # --trust-plugin answers the trust prompt: CI evaluates its own
@@ -377,7 +385,7 @@ checks. Check that before you depend on it.
   not your plan usage.
 - **Required checks.** Treat evals as advisory for forks. A skipped `run-evals` passes a required check, so a
   fork pull request can merge with no eval run.
-- **Version.** Keep Claude Code at v2.1.269 or later. This workflow pins 2.1.337.
+- **Version.** Keep Claude Code at v2.1.269 or later. This workflow pins 2.1.337 in the install action's `package.json`.
 - **Baseline.** On this repository's runs, the no-plugin baseline fails `skill-used`. Read the score difference
   on the behaviour graders alone.
 - **Expiry.** Set a reminder about 11 months after you create the token. The docs don't say whether the sign-in

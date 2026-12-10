@@ -27,9 +27,7 @@ permissions:
   contents: read
 
 env:
-  # Pinned so a new CLI release can't turn the check red on its own. Raise it
-  # by hand, in a pull request that shows the check still passes.
-  CLAUDE_CODE_VERSION: 2.1.337
+  # The CLI version is pinned in .github/actions/install-claude-code.
   DISABLE_AUTOUPDATER: 1
 
 jobs:
@@ -53,8 +51,6 @@ jobs:
         if: ${{ !cancelled() }}
         # Validation needs no sign-in, so the job needs no secrets.
         uses: $/.github/actions/install-claude-code
-        with:
-          version: ${{ env.CLAUDE_CODE_VERSION }}
 
       - name: Validate the plugin
         # Runs even when the link check fails, so one run reports both.
@@ -102,8 +98,6 @@ jobs:
 
       - name: Install the Claude Code CLI
         uses: $/.github/actions/install-claude-code
-        with:
-          version: ${{ env.CLAUDE_CODE_VERSION }}
 
       - name: Run the evals
         # --trust-plugin answers the trust prompt: CI evaluates its own
