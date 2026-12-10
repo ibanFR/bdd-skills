@@ -50,7 +50,7 @@ Cards:
    parent issue's, else the story's own) and draft rules from it.
 2. Walk each rule and invent concrete examples that test whether it is
    stated correctly.
-3. Put each example under the rule it illustrates, counter-examples included.
+3. Put each example under the rule it illustrates.
 4. Capture uncertainty as questions, in their own section; do not solve
    everything in the session.
 5. Capture tangents or large discoveries as new stories.
