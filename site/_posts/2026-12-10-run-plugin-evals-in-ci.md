@@ -69,6 +69,7 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
 
 4. **Set the triggers and permissions.** Start the workflow file with these lines.
 
+   {% raw %}
    ```yaml
    name: skills
 
@@ -80,10 +81,21 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
    permissions:
      contents: read
 
+   # A new push to a pull request cancels the run still going on its older commit,
+   # so stale evals stop spending. Runs on main queue instead, so each merge is
+   # checked.
+   concurrency:
+     group: ${{ github.workflow }}-${{ github.ref }}
+     cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
    env:
      # The CLI version is pinned in .github/actions/install-claude-code.
      DISABLE_AUTOUPDATER: 1
    ```
+   {% endraw %}
+
+   The `concurrency` group stops stale eval runs from spending: a new push to a pull request cancels the run on its
+   older commit. Pushes to `main` queue instead, so every merge is checked.
 
    There is no `paths:` filter, because a check that a path filter skips stays Pending and blocks merges once
    it's required.
@@ -238,6 +250,9 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
        needs: [check-skills, check-eval-credential]
        if: ${{ needs.check-eval-credential.outputs.available == 'true' }}
        runs-on: ubuntu-latest
+       # A full run takes about three minutes. The timeout stops a hung run
+       # long before GitHub's six-hour default.
+       timeout-minutes: 20
        steps:
          - name: Checkout
            uses: actions/checkout@v6.1.0
@@ -250,7 +265,8 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
          - name: Run the evals
            # --trust-plugin answers the trust prompt: CI evaluates its own
            # repository. The no-plugin baseline (--ablation with-without) runs too.
-           # The CLI exits non-zero when a case scores below --threshold.
+           # The CLI exits non-zero when a case scores below --threshold, and
+           # exits 2 when the run's estimated cost reaches --max-cost-usd.
            env:
              CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
            run: |
@@ -258,6 +274,7 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
                --trust-plugin \
                --ablation with-without \
                --threshold 1.0 \
+               --max-cost-usd 5 \
                --no-publish \
                --output-dir eval-report \
                --report eval-report/report.html \
@@ -267,13 +284,15 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
 
    You see `run-evals` run when the gate reports `true`, and skip when it reports `false`. The token sits in
    this step's `env` only. The job waits for both earlier jobs, so `run-evals` doesn't run if `check-skills`
-   fails.
+   fails. `timeout-minutes` stops a hung run after 20 minutes instead of GitHub's six-hour default. Set it to a
+   few times your suite's usual run time.
 
    | Flag | Effect |
    |---|---|
    | `--trust-plugin` | Answers the trust prompt. |
    | `--ablation with-without` | Adds a run without the plugin, as a baseline. |
    | `--threshold 1.0` | Fails the run when a case scores below 1.0. 1.0 is the default; passing it keeps the gate when a CLI upgrade changes the default. |
+   | `--max-cost-usd 5` | Stops the run, with exit 2, when its estimated cost reaches 5 USD. The figure is a list-price estimate, not your plan usage. Set it to a few times your suite's usual cost. |
    | `--no-publish` | Keeps the report local. Without it, the CLI publishes the report to claude.ai when the account supports it. |
    | `--output-dir`, `--report`, `--json` | Where the report files go. Put the target before `--json`, and give `--json` a `.json` path. |
 
@@ -323,7 +342,7 @@ Run the workflow on a branch. Three outcomes are common.
 | What you see | What it means | What to do |
 |---|---|---|
 | `run-evals` skipped. `check-eval-credential` shows "Evals skipped: model credential missing". | No repository secret reached this run. Expected on fork and Dependabot pull requests. | On your own branch, check step 3 with `gh secret list`. |
-| `run-evals` fails at "Run the evals" with exit 2. The log shows `Failed to authenticate. API Error: 401 OAuth access token is invalid.` | The credential was rejected. Exit 2 also means a cost cap was hit. This workflow sets no cap. | Store the token again, with the pipe from step 3. |
+| `run-evals` fails at "Run the evals" with exit 2. The log shows `Failed to authenticate. API Error: 401 OAuth access token is invalid.` | The credential was rejected. Exit 2 also means the `--max-cost-usd` cap was hit; then `partialReason` is `cost_ceiling`. | Store the token again, with the pipe from step 3. |
 | `run-evals` fails with exit 1. | A case scored below `--threshold`, a run ended on an API error, or the run couldn't start. | Read `result.json`, as below. |
 
 Read the failed run's JSON with:
@@ -381,8 +400,9 @@ checks. Check that before you depend on it.
 - **Models.** Pin `--model` and `--judge-model` in the eval command. The
   [plugin-evals docs](https://code.claude.com/docs/en/plugin-evals) pin both in their CI example. This
   repository doesn't yet, so its evals run on the default models.
-- **Cost.** Set `--max-cost-usd` to a ceiling. A run that hits it exits 2. The figure is a list-price estimate,
-  not your plan usage.
+- **Cost.** Size `--max-cost-usd` to your suite. This workflow caps a run at 5 USD, which suits this
+  repository's one case. A run that hits the cap exits 2. The figure is a list-price estimate, not your plan
+  usage.
 - **Required checks.** Treat evals as advisory for forks. A skipped `run-evals` passes a required check, so a
   fork pull request can merge with no eval run.
 - **Version.** Keep Claude Code at v2.1.269 or later. This workflow pins 2.1.337 in the install action's `package.json`.
