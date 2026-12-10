@@ -44,8 +44,8 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
 - **One rule per distinct condition or decision**: check every rule against [`references/rules.md`](references/rules.md).
 - **Keep examples rough but concrete**: check every example against [`references/examples.md`](references/examples.md).
 - **Treat red cards as progress**: check every red card against [`references/questions.md`](references/questions.md).
-- **Follow with a workaround**: walk every parked question, ask "is there a temporary workaround?" and invent an
-  example under the rule it illustrates.
+- **Follow with a workaround**: walk every parked question through
+  [`references/workarounds.md`](references/workarounds.md).
 
 ## Reading the Map
 
