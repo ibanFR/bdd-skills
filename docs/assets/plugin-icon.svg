@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>&gt;_ibanFR</title>
+  <!-- Colours from https://ibanfr.github.io/: background #f2f3f3, text #3d4144, links #2f7d95 -->
+  <defs>
+    <!-- Monoline glyphs on a 135-wide cell, baseline at y=0, cap height 200, x-height 140 -->
+    <path id="gt" d="M25,-150 L105,-75 L25,0"/>
+    <path id="us" d="M15,12 H115"/>
+    <path id="i" d="M30,-140 H60 V0 M25,0 H95"/>
+    <path id="b" d="M25,-200 V0 H55 A40,40 0 0 0 95,-40 V-100 A40,40 0 0 0 55,-140 H25"/>
+    <path id="a" d="M95,-140 V0 M95,-140 H65 A40,40 0 0 0 25,-100 V-40 A40,40 0 0 0 65,0 H95"/>
+    <path id="n" d="M25,-140 V0 M25,-140 H55 A40,40 0 0 1 95,-100 V0"/>
+    <path id="F" d="M30,0 V-200 H100 M30,-105 H85"/>
+    <path id="R" d="M25,0 V-200 H55 A47.5,47.5 0 0 1 55,-105 H25 M55,-105 L98,0"/>
+  </defs>
+  <rect width="1024" height="1024" fill="#f2f3f3"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(100,486) scale(1.6)" stroke="#2f7d95" stroke-width="28">
+      <use xlink:href="#gt" x="0"/><use xlink:href="#us" x="130"/>
+    </g>
+    <g transform="translate(107,786)" stroke="#3d4144" stroke-width="30">
+      <use xlink:href="#i" x="0"/><use xlink:href="#b" x="135"/><use xlink:href="#a" x="270"/>
+      <use xlink:href="#n" x="405"/><use xlink:href="#F" x="540"/><use xlink:href="#R" x="675"/>
+      <circle cx="60" cy="-192" r="19" fill="#3d4144" stroke="none"/>
+    </g>
+  </g>
+</svg>
