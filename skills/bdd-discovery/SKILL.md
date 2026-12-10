@@ -54,18 +54,18 @@ Cards:
 4. Capture uncertainty as questions, in their own section; do not solve
    everything in the session.
 5. Capture tangents or large discoveries as new stories.
+6. Check the map: every rule against every check in `rules.md`, every
+   example against every check in `examples.md`. Fix, split or move each
+   card that fails. Done when every card passes every check.
 
 ## Discovery Habits
 
 - **Use domain language, not implementation details**: the project
   glossary's terms, else the stakeholders' words.
-- **One rule per distinct condition or decision**: check every rule against `rules.md`.
-- **Keep examples rough but concrete**: check every example against `examples.md`.
-- **Split an example that illustrates several rules**: walk every example through
-  [`references/habit-split-example.md`](references/habit-split-example.md).
-- **Treat red cards as progress**: check every red card against `questions.md`.
 - **Follow with a workaround**: walk every question through
   [`references/habit-follow-with-workaround.md`](references/habit-follow-with-workaround.md).
+- **Split an example that illustrates several rules**: walk every example through
+  [`references/habit-split-example.md`](references/habit-split-example.md).
 
 ## Reading the Map
 
