@@ -35,7 +35,7 @@ _Avoid_: Specification
 
 **Example Map**:
 The picture of a story that Example Mapping leaves on a whiteboard: the story's card on top, each rule's card in a
-column with its examples beneath it, and questions to one side. "Map" alone means the same.
+column with its examples beneath it, and questions in a separate section. "Map" alone means the same.
 _Avoid_: Story map
 
 **Story**:
