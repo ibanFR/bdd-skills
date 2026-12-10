@@ -45,6 +45,18 @@ your project, what it produces, and what its words mean in the [Glossary](https:
    Once the ticket passes the skill's
    [Ready for Formulation?](skills/bdd-discovery/SKILL.md#ready-for-formulation) check, relabel it `ready-for-agent`.
 
+## Update
+
+From a terminal, refresh the marketplace and update the plugin, then restart Claude Code:
+
+```bash
+claude plugin marketplace update ibanfr-bdd-skills
+claude plugin update bdd-skills@ibanfr-bdd-skills
+```
+
+To update a skill folder you copied by hand, see
+[Install the skills](https://ibanfr.github.io/bdd-skills/how-to/install-the-skills/#update-a-copied-skill).
+
 ## Learn more about BDD
 
 The [Behavior-Driven Development Guide](https://github.com/ibanFR/bdd-guide) explains discovery, formulation and
