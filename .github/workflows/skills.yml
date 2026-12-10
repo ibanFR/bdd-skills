@@ -51,16 +51,8 @@ jobs:
       - name: Install the Claude Code CLI
         id: install
         if: ${{ !cancelled() }}
-        # Validation needs no sign-in, so the job needs no secrets. Package
-        # scripts are skipped, so the postinstall that copies the native
-        # binary over bin/claude.exe never runs: check_plugin.py is pointed
-        # at the binary in the runner's platform package instead.
-        run: |
-          npm install --global --ignore-scripts "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
-          cli="$(npm root --global)/@anthropic-ai/claude-code"
-          claude="$cli/node_modules/@anthropic-ai/claude-code-linux-x64/claude"
-          "$claude" --version
-          echo "CLAUDE=$claude" >> "$GITHUB_ENV"
+        # Validation needs no sign-in, so the job needs no secrets.
+        uses: $/.github/actions/install-claude-code
 
       - name: Validate the plugin
         # Runs even when the link check fails, so one run reports both.
@@ -107,14 +99,7 @@ jobs:
           persist-credentials: false
 
       - name: Install the Claude Code CLI
-        # Same install as check-skills, but the binary's folder goes on PATH so
-        # `claude` runs the native binary, not the bin/claude.exe placeholder.
-        run: |
-          npm install --global --ignore-scripts "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
-          cli="$(npm root --global)/@anthropic-ai/claude-code"
-          bin_dir="$cli/node_modules/@anthropic-ai/claude-code-linux-x64"
-          "$bin_dir/claude" --version
-          echo "$bin_dir" >> "$GITHUB_PATH"
+        uses: $/.github/actions/install-claude-code
 
       - name: Run the evals
         # --trust-plugin answers the trust prompt: CI evaluates its own
