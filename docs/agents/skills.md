@@ -14,6 +14,8 @@ plugin root, so `evals/` isn't loaded as a skill. Add its full name, such as `bd
 - One case per scenario, in a folder named `<skill>-<scenario>/`.
 - Graders judge behaviour: a pass holds under any phrasing of the same response.
 - Run from the repo root with `claude plugin eval skills --trust-plugin`; the flag answers the trust prompt.
+- Before pushing a change under `skills/`, run the evals and check every case passes. CI runs them too, but only
+  after the push.
 - CI runs them in the `run-evals` job of `.github/workflows/skills.yml`, after `check-skills` passes, with the
   `CLAUDE_CODE_OAUTH_TOKEN` repository secret, made with `claude setup-token`. Without the secret the job is skipped.
   Each run's report is the `eval-report` artifact.
