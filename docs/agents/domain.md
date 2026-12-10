@@ -17,6 +17,7 @@ This repo is single-context:
 /
 ├── GLOSSARY.md
 └── docs/adr/
+    ├── template.md
     └── NNNN-kebab-title.md
 ```
 
@@ -26,8 +27,10 @@ When your output names a domain concept (in an issue title, a refactor proposal,
 
 If the concept you need isn't in the glossary yet, that's a signal: either you're inventing language the project doesn't use (reconsider) or there's a real gap (note it for `/domain-modeling`).
 
-## Flag ADR conflicts
+## ADRs
 
-If your output contradicts an existing ADR, surface it explicitly rather than silently overriding:
+- **Write** a new ADR by copying [`docs/adr/template.md`](../adr/template.md) to the next free number.
+- **Supersede** a changed decision: write a new ADR, then mark the old one Superseded and keep it.
+- **Flag** output that contradicts an ADR, rather than silently overriding it:
 
-> _Contradicts ADR-0007 (event-sourced orders), but worth reopening because…_
+  > _Contradicts ADR-0007 (event-sourced orders), but worth reopening because…_

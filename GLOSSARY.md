@@ -35,7 +35,7 @@ _Avoid_: Specification
 
 **Example Map**:
 The picture of a story that Example Mapping leaves on a whiteboard: the story's card on top, each rule's card in a
-column with its examples beneath it, and questions to one side. "Map" alone means the same.
+column with its examples beneath it, and questions in a separate section. "Map" alone means the same.
 _Avoid_: Story map
 
 **Story**:
@@ -60,6 +60,11 @@ _Avoid_: Blocker, open point
 
 **Assumption**:
 A question the team proceeds on as if answered, kept visible until someone confirms it.
+
+**Workaround**:
+An example of simpler, temporary behaviour the story can have while a question waits for its owner, placed under
+the rule it illustrates.
+_Avoid_: Stopgap, interim solution
 
 **Blue card**:
 The Example Mapping card that holds one rule.
