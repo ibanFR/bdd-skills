@@ -1,6 +1,6 @@
 {
   "name": "bdd-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "BDD skills for AI coding agents: Example Mapping discovery before Gherkin",
   "author": {
     "name": "Iván Fernández",
@@ -9,6 +9,7 @@
   "homepage": "https://ibanfr.github.io/bdd-skills/",
   "repository": "https://github.com/ibanFR/bdd-skills",
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": ["bdd", "example-mapping", "cucumber", "gherkin"],
   "skills": ["./bdd-discovery"]
 }
