@@ -4,8 +4,8 @@ type: llm
 
 Judge the layout of the map, not the wording or quality of its cards.
 
-The map is markdown. A rule's section is the rule and the example cards nested beneath it. It ends at the next rule or
-at the first section that is not a rule, such as questions, new stories or closing notes.
+A rule's section is the rule and the example cards nested beneath it. It ends at the next rule or at the first
+section that is not a rule, such as questions, new stories or closing notes.
 
 PASS if every example card sits in a rule's section, so a reader can tell which rule it belongs to.
 
