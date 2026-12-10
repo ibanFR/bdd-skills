@@ -34,7 +34,6 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
    stated correctly.
 3. Put each example under the rule it illustrates.
 4. Capture uncertainty as questions; do not solve everything in the session.
-   Record a workaround for a parked question as an example in its rule's section, naming the question it stands in for.
 5. Capture tangents or large discoveries as new stories.
 6. Done when no rule, example or question fails its checks under Discovery Habits.
 
@@ -45,6 +44,9 @@ Traditional colours: yellow story and new stories, blue rules, green examples, r
 - **One rule per distinct condition or decision**: check every rule against [`references/rules.md`](references/rules.md).
 - **Keep examples rough but concrete**: check every example against [`references/examples.md`](references/examples.md).
 - **Treat red cards as progress**: check every red card against [`references/questions.md`](references/questions.md).
+- **Follow a parked question with a workaround**: ask for a temporary one, and record it as an example in its
+  rule's section, naming the question it stands in for, so the behaviour stays on the map while the question is
+  parked.
 
 ## Reading the Map
 
