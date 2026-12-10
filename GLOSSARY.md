@@ -61,6 +61,11 @@ _Avoid_: Blocker, open point
 **Assumption**:
 A question the team proceeds on as if answered, kept visible until someone confirms it.
 
+**Workaround**:
+An example of simpler, temporary behaviour the story can have while a question waits for its owner, placed under
+the rule it illustrates.
+_Avoid_: Stopgap, interim solution
+
 **Blue card**:
 The Example Mapping card that holds one rule.
 
