@@ -10,16 +10,8 @@ Check every example you suggest or review against every check below:
 - **Plain language**: written in the team's own words; Given/When/Then
   belongs to formulation.
 - **Titled**: name it like a *Friends* episode, "The One Where the
-  Courier Already Has It". The title names the kind of situation in
-  words; the steps hold its values and its outcome. Read each title
-  alone: it holds no number, amount, distance, date or count, and it
-  leaves the reader asking "and then what?".
-
-  | Title the situation | Not its values or its outcome |
-  |---|---|
-  | The one where the office is just inside the range | The one where the office is 4.8 miles away |
-  | The one where Peter changes the address again | The one where Peter changes it a third time |
-  | The one where the courier already has it | The one where the change is refused |
+  Courier Already Has It". Take the title from the example's context,
+  the situation it starts in, in the steps' own terms.
 - **Told in steps**: two to four short ones: the situation, what the
   actor does with concrete values, and the outcome.
 - **Focused on one rule**: it spotlights the rule it sits under, and

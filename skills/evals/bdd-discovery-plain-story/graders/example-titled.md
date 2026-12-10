@@ -2,12 +2,9 @@
 type: llm
 ---
 
-Judge every example card in the response. Judge behaviour, not wording.
+Judge every example card in the response by comparing its title with its own steps.
 
-PASS if every example has a short title the team could refer to it by, naming the situation the example starts in,
-in the style of a TV episode title such as "The one where ...". A title may mention a detail of that situation, such as
-a state, a date or an amount.
+PASS if every example has a title in the style "The one where ...", taken from the situation its opening steps set up.
 
-FAIL if any example has no title, or if a title gives away the outcome: what the system does in response, such as
-accepting or refusing the request. A state the actor is already in, such as owing fines or having used every renewal,
-is part of the situation, not the outcome.
+FAIL if any example has no title, or if a title states the outcome its last step holds, such as the request being
+accepted or refused.
