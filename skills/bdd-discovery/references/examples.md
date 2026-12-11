@@ -15,7 +15,13 @@ Check every example you suggest or review against every check below:
 - **Told in steps**: two to four short ones: the situation, what the
   actor does with concrete values, and the outcome.
 - **Focused on one rule**: it spotlights the rule it sits under, and
-  holds only the details that rule's behaviour needs.
+  holds only the details that rule's behaviour needs. Test the
+  outcome: it shows what that rule decides, and only that. Other rules
+  may set the scene, such as a valid address or an order state, while
+  the steps keep them in the background. An outcome that also shows
+  what another rule decides, such as the new delivery fee under the
+  address-change rule, or that turns on a behaviour no rule states,
+  spotlights more than one rule.
 - **Concrete**: named personas, actual addresses, real states, amounts,
   dates. Concreteness makes disagreement visible; a placeholder lets two
   people nod at different meanings.
