@@ -5,10 +5,11 @@
 #   python3 scripts/check_skill_links.py
 #   python3 scripts/check_plugin.py    # needs the Claude Code CLI
 #
-# Once those pass, runs the eval suite and uploads its report as the
-# eval-report artifact. The evals need the CLAUDE_CODE_OAUTH_TOKEN repository
-# secret, made with `claude setup-token`; without it they are skipped and the
-# run summary says so. Run them locally with:
+# Once those pass, runs the eval suite and uploads its HTML report as the
+# report.html artifact, unzipped so it opens from the run page, and the full
+# results as the eval-report artifact. The evals need the
+# CLAUDE_CODE_OAUTH_TOKEN repository secret, made with `claude setup-token`;
+# without it they are skipped and the run summary says so. Run them locally with:
 #
 #   claude plugin eval skills --trust-plugin --ablation none
 #
@@ -135,3 +136,20 @@ jobs:
           name: eval-report
           path: eval-report/
           if-no-files-found: warn
+
+      - name: Upload the HTML report
+        # Unzipped, so the report.html artifact opens from the run page without
+        # a download and unzip. With archive off, the file name is the artifact
+        # name.
+        id: upload-report
+        if: ${{ always() && hashFiles('eval-report/report.html') != '' }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          path: eval-report/report.html
+          archive: false
+
+      - name: Link the HTML report
+        if: ${{ always() && steps.upload-report.outputs.artifact-url != '' }}
+        env:
+          REPORT_URL: ${{ steps.upload-report.outputs.artifact-url }}
+        run: echo "[Eval report]($REPORT_URL)" >> "$GITHUB_STEP_SUMMARY"
