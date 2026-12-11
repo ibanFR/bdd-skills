@@ -21,7 +21,8 @@ plugin root, so `evals/` isn't loaded as a skill. Add its full name, such as `bd
 - CI runs them in the `run-evals` job of `.github/workflows/skills.yml`, after `check-skills` passes, with the
   `CLAUDE_CODE_OAUTH_TOKEN` repository secret, made with `claude setup-token`. Without the secret the job is skipped.
   Each run uploads its HTML report as the `report.html` artifact, which opens from the run page, and the full
-  results as the `eval-report` artifact.
+  results as the `eval-report` artifact. `eval-report/traces/` holds each run's transcript, named
+  `<case>-<arm>-<run>.jsonl`, for finding out why a grader failed.
 - Set `arm: both` on each case's `skill-used` grader. Without it, a `tool_used: Skill` grader is unscored, so the case
   passes even when the skill never fires.
 - The baseline always fails `skill-used`, so report the score difference on the behaviour graders alone next to the
