@@ -54,17 +54,21 @@ Cards:
 4. Capture uncertainty as questions, in their own section; do not solve
    everything in the session.
 5. Capture tangents or large discoveries as new stories.
-6. Done when no rule, example or question fails its checks under Discovery Habits.
+6. Check the map, up to three times:
+   1. Start a fresh subagent. Give it only the map and the path of
+      [`references/check-the-map.md`](references/check-the-map.md), to
+      follow.
+   2. Fix each card it reports by rewording, splitting or moving it, or
+      by drafting a rule. Its suggested fix is advice.
+
+   Done when it reports that all cards pass. After the third check,
+   list the failures it still reports below the map, each with its
+   card, check and reason.
 
 ## Discovery Habits
 
 - **Use domain language, not implementation details**: the project
   glossary's terms, else the stakeholders' words.
-- **One rule per distinct condition or decision**: check every rule against `rules.md`.
-- **Keep examples rough but concrete**: check every example against `examples.md`.
-- **Treat red cards as progress**: check every red card against `questions.md`.
-- **Follow with a workaround**: walk every question through
-  [`references/habit-follow-with-workaround.md`](references/habit-follow-with-workaround.md).
 
 ## Reading the Map
 

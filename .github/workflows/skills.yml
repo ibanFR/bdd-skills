@@ -5,12 +5,14 @@
 #   python3 scripts/check_skill_links.py
 #   python3 scripts/check_plugin.py    # needs the Claude Code CLI
 #
-# Once those pass, runs the eval suite and uploads its report as the
-# eval-report artifact. The evals need the CLAUDE_CODE_OAUTH_TOKEN repository
-# secret, made with `claude setup-token`; without it they are skipped and the
-# run summary says so. Run them locally with:
+# Once those pass, runs the eval suite and uploads its HTML report as the
+# report.html artifact, unzipped so it opens from the run page, and the full
+# results as the eval-report artifact. The evals need the
+# CLAUDE_CODE_OAUTH_TOKEN repository secret, made with `claude setup-token`;
+# without it they are skipped and the run summary says so. Run them locally with:
 #
-#   claude plugin eval skills --trust-plugin
+#   claude plugin eval skills --trust-plugin --ablation none \
+#     --model claude-opus-5-5 --judge-model claude-haiku-5-5
 #
 # No path filter on purpose: if this becomes a required status check, a check
 # skipped by a path filter never reports, which would block unrelated pull
@@ -89,7 +91,7 @@ jobs:
 
           The `CLAUDE_CODE_OAUTH_TOKEN` repository secret isn't available to this run, so `run-evals` was skipped.
           Pull requests from forks and from Dependabot never get repository secrets. Run the evals locally with
-          `claude plugin eval skills --trust-plugin`.
+          `claude plugin eval skills --trust-plugin --ablation none --model claude-opus-5-5 --judge-model claude-haiku-5-5`.
           SUMMARY
 
   run-evals:
@@ -114,18 +116,43 @@ jobs:
         # repository. The no-plugin baseline (--ablation with-without) runs too.
         # The CLI exits non-zero when a case scores below --threshold, and
         # exits 2 when the run's estimated cost reaches --max-cost-usd.
+        # --keep-temp keeps each run's folder, so the next step can copy its
+        # trace. --model and --judge-model pin the agent and judge to the same
+        # model ids as the local command in docs/agents/skills.md: see ADR 0005.
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           claude plugin eval skills \
             --trust-plugin \
             --ablation with-without \
+            --model claude-opus-5-5 \
+            --judge-model claude-haiku-5-5 \
             --threshold 1.0 \
             --max-cost-usd 5 \
             --no-publish \
+            --keep-temp \
             --output-dir eval-report \
             --report eval-report/report.html \
             --json eval-report/result.json
+
+      - name: Collect the run traces
+        # Copies only each run's trace.jsonl, the agent's transcript, into the
+        # report as traces/<case>-<arm>-<run>.jsonl. The rest of a kept folder
+        # holds the sandbox's home and temp directories, which stay on the
+        # runner.
+        if: ${{ always() && hashFiles('eval-report/result.json') != '' }}
+        run: |
+          mkdir -p eval-report/traces
+          jq -r '.cases[] | .name as $case | .arms | to_entries[] | .key as $arm
+            | .value | to_entries[] | select(.value.tracePath != null)
+            | "\($case)-\($arm)-\(.key + 1)\t\(.value.tracePath)"' eval-report/result.json |
+          while IFS=$'\t' read -r name path; do
+            if [ -f "$path" ]; then
+              cp "$path" "eval-report/traces/$name.jsonl"
+            else
+              echo "::warning title=Trace missing::$name: $path"
+            fi
+          done
 
       - name: Upload the eval report
         # Uploaded on failure, timeout and cancel too, so a failed case can be read.
@@ -135,3 +162,20 @@ jobs:
           name: eval-report
           path: eval-report/
           if-no-files-found: warn
+
+      - name: Upload the HTML report
+        # Unzipped, so the report.html artifact opens from the run page without
+        # a download and unzip. With archive off, the file name is the artifact
+        # name.
+        id: upload-report
+        if: ${{ always() && hashFiles('eval-report/report.html') != '' }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          path: eval-report/report.html
+          archive: false
+
+      - name: Link the HTML report
+        if: ${{ always() && steps.upload-report.outputs.artifact-url != '' }}
+        env:
+          REPORT_URL: ${{ steps.upload-report.outputs.artifact-url }}
+        run: echo "[Eval report]($REPORT_URL)" >> "$GITHUB_STEP_SUMMARY"

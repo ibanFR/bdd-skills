@@ -13,12 +13,20 @@ plugin root, so `evals/` isn't loaded as a skill. Add its full name, such as `bd
 
 - One case per scenario, in a folder named `<skill>-<scenario>/`.
 - Graders judge behaviour: a pass holds under any phrasing of the same response.
-- Run from the repo root with `claude plugin eval skills --trust-plugin`; the flag answers the trust prompt.
+- Run from the repo root with
+  `claude plugin eval skills --trust-plugin --ablation none --model claude-opus-5-5 --judge-model claude-haiku-5-5`.
+  `--trust-plugin` answers the trust prompt; `--ablation none` skips the no-plugin baseline, which CI still runs. See
+  [ADR 0003](../adr/0003-local-evals-skip-the-no-plugin-baseline.md).
+- `--model` and `--judge-model` pin the agent and judge to the ids CI uses, so a local pass predicts a CI pass.
+  Without them the agent runs your own `model` setting and scores can differ. Change the ids in both places at once:
+  here and in the `run-evals` job. See [ADR 0005](../adr/0005-evals-pin-the-agent-and-judge-models.md).
 - Before pushing a change under `skills/`, run the evals and check every case passes. CI runs them too, but only
   after the push.
 - CI runs them in the `run-evals` job of `.github/workflows/skills.yml`, after `check-skills` passes, with the
   `CLAUDE_CODE_OAUTH_TOKEN` repository secret, made with `claude setup-token`. Without the secret the job is skipped.
-  Each run's report is the `eval-report` artifact.
+  Each run uploads its HTML report as the `report.html` artifact, which opens from the run page, and the full
+  results as the `eval-report` artifact. `eval-report/traces/` holds each run's transcript, named
+  `<case>-<arm>-<run>.jsonl`, for finding out why a grader failed.
 - Set `arm: both` on each case's `skill-used` grader. Without it, a `tool_used: Skill` grader is unscored, so the case
   passes even when the skill never fires.
 - The baseline always fails `skill-used`, so report the score difference on the behaviour graders alone next to the
