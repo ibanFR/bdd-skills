@@ -9,7 +9,7 @@ Splitting shows which details each rule needs. Keep in each part only
 the details its own rule turns on, and drop the rest: they belong to
 the other part.
 
-File each part by step 3 of How to Run It.
+Put each part under the rule it spotlights.
 
 ## Example
 

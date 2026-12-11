@@ -50,12 +50,7 @@ Cards:
    parent issue's, else the story's own) and draft rules from it.
 2. Walk each rule and invent concrete examples that test whether it is
    stated correctly.
-3. Put each example under the rule it spotlights:
-   1. Name the behaviour the example's outcome turns on.
-   2. When an existing rule states that behaviour, put the example
-      under it.
-   3. Otherwise draft a rule that states that behaviour, and put the
-      example under that new rule.
+3. Put each example under the rule it illustrates.
 4. Capture uncertainty as questions, in their own section; do not solve
    everything in the session.
 5. Capture tangents or large discoveries as new stories.
@@ -67,8 +62,6 @@ Cards:
 
 - **Use domain language, not implementation details**: the project
   glossary's terms, else the stakeholders' words.
-- **Follow with a workaround**: once the questions are recorded, read
-  [`references/habit-follow-with-workaround.md`](references/habit-follow-with-workaround.md).
 - **Split an example that illustrates several rules**: walk every example through
   [`references/habit-split-example.md`](references/habit-split-example.md).
 
