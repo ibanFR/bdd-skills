@@ -27,7 +27,11 @@ Check every example you suggest or review against every check below:
   it shows what that rule decides, and only that. An outcome that also
   shows what another rule decides, such as the new delivery fee under
   the address-change rule, or that turns on a behaviour no rule states,
-  spotlights more than one rule.
+  spotlights more than one rule. So the outcome states what the rule
+  decides and stops there: "The change is refused", not "The change is
+  refused and Peter is told to call the restaurant". A reason, a
+  message or a notification is behaviour too; keep it only when a rule
+  states it.
 - **Concrete**: it leaves no room for doubt about what happens, read
   against the rule it illustrates. Where the rule turns on a detail,
   give the actual value: a named persona, a real address, state,
@@ -41,16 +45,19 @@ Check every example you suggest or review against every check below:
   half. Hunt the edge case nobody considered: what if the order is
   picked up while the customer is typing the new address? It shows the
   order state must be checked both when the change starts and when it
-  is submitted. Edge cases that change the design are worth a card.
+  is submitted. Edge cases that change the design are worth a card,
+  under the rule that states the behaviour they reveal. When no rule
+  states it, as with checking the order state again on submit, draft
+  that rule and put the card under it.
 
 For example:
 
-```text
-The one where the order is still being prepared
-Peter orders a Margherita to his home address by mistake
-The order state is "in preparation"
-He changes the address to his office address
-The change is accepted
+```markdown
+1.1 **The one where the order is still being prepared**
+  - Peter orders a Margherita to his home address by mistake.
+  - The order state is "in preparation".
+  - He changes the delivery address to his office.
+  - The change is accepted.
 ```
 
 ## How many examples
