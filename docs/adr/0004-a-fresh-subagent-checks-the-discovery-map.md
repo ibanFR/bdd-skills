@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. Amended by [0006](0006-the-checker-judges-examples-and-the-author-fixes-them.md).
 
 ## Context
 

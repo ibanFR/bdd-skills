@@ -58,12 +58,17 @@ Cards:
    1. Start a fresh subagent. Give it only the map and the path of
       [`references/check-the-map.md`](references/check-the-map.md), to
       follow.
-   2. Fix each card it reports by rewording, splitting or moving it, or
-      by drafting a rule. Its suggested fix is advice.
+   2. Fix each example it reports. Choose the fix from the spec and
+      the conversation, which the subagent never sees:
+      - **Reword**: change the card's words so it passes.
+      - **Split**: one example per rule it spotlights; see
+        [`references/habit-split-example.md`](references/habit-split-example.md).
+      - **Move**: put the example under the existing rule that states
+        the behaviour its outcome turns on.
+      - **Draft a rule**: when no rule states that behaviour, draft one
+        and move the example under it.
 
-   Done when it reports that all cards pass. After the third check,
-   list the failures it still reports below the map, each with its
-   card, check and reason.
+   Done when it reports "All examples pass.", or after the third check.
 
 ## Discovery Habits
 
