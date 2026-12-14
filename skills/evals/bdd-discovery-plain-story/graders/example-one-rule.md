@@ -1,5 +1,6 @@
 ---
 type: llm
+arm: with-only
 ---
 
 Judge every example card in the response. Judge behaviour, not wording.
