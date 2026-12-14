@@ -23,7 +23,9 @@ licensing details.
 ----------------
 - The `bdd-discovery` skill draws on Gáspár Nagy and Seb Rose, The BDD Books: Discovery, chapters 2 and 3:
   https://leanpub.com/bddbooks-discovery
-- No text from the book is reproduced.
+- It also draws on Seb Rose and Gáspár Nagy, Effective Behavior-Driven Development (Manning, MEAP version 7,
+  2026), chapters 2 and 3.
+- No text from these books is reproduced.
 
 4. Just the Docs
 ----------------
