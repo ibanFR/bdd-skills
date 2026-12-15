@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Superseded by [0007](0007-local-evals-run-the-ci-command.md)
 
 ## Context
 

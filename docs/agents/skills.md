@@ -14,12 +14,14 @@ plugin root, so `evals/` isn't loaded as a skill. Add its full name, such as `bd
 - One case per scenario, in a folder named `<skill>-<scenario>/`.
 - Graders judge behaviour: a pass holds under any phrasing of the same response.
 - Run from the repo root with
-  `claude plugin eval skills --trust-plugin --ablation none --model claude-opus-5-5 --judge-model claude-haiku-5-5`.
-  `--trust-plugin` answers the trust prompt; `--ablation none` skips the no-plugin baseline, which CI still runs. See
-  [ADR 0003](../adr/0003-local-evals-skip-the-no-plugin-baseline.md).
-- `--model` and `--judge-model` pin the agent and judge to the ids CI uses, so a local pass predicts a CI pass.
-  Without them the agent runs your own `model` setting and scores can differ. Change the ids in both places at once:
-  here and in the `run-evals` job. See [ADR 0005](../adr/0005-evals-pin-the-agent-and-judge-models.md).
+  `claude plugin eval skills --trust-plugin --ablation with-without --model claude-opus-5-5 --judge-model claude-haiku-5-5 --threshold 1.0 --max-cost-usd 5`,
+  the same evaluation flags as CI. `--trust-plugin` answers the trust prompt; `--ablation with-without` adds the
+  no-plugin baseline. See [ADR 0007](../adr/0007-local-evals-run-the-ci-command.md).
+- `--model` and `--judge-model` pin the agent and judge to the ids CI uses, so local and CI runs are comparable.
+  Without them the agent runs your own `model` setting and scores can differ. Change the command everywhere at once:
+  here, in the header comment and skipped-evals summary of `.github/workflows/skills.yml`, and in its `run-evals` job.
+  See [ADR 0005](../adr/0005-evals-pin-the-agent-and-judge-models.md).
+- A local pass still doesn't guarantee a CI pass: a grader that fails some runs can pass all of them by chance.
 - Before pushing a change under `skills/`, run the evals and check every case passes. CI runs them too, but only
   after the push.
 - CI runs them in the `run-evals` job of `.github/workflows/skills.yml`, after `check-skills` passes, with the

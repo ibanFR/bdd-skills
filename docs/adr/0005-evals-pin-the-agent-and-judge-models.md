@@ -20,8 +20,8 @@ The two agent models scored the same commit differently. On commit `31fdc7b`, wh
 runs. CI on Sonnet (run 48848086405) scored 0.85, and `example-one-rule` failed 2 of 3 runs, 3 votes to 0 each time.
 Bumping the pinned CLI from 2.1.337 to 2.1.341 didn't close the gap.
 
-`docs/agents/skills.md` tells authors to run the evals before pushing. That check is only worth its cost if a local
-pass predicts a CI pass, which needs both sides on the same models.
+`docs/agents/skills.md` tells authors to run the evals before pushing. That check is only worth its cost if local
+and CI runs are comparable, which needs both sides on the same models.
 
 The plugin's real users run whatever model their own setting names, so any pinned model is a stand-in for them. Opus
 costs more per run than Sonnet: a local run of the one case on Opus cost about $1.6 to $1.8, against about $1.08 for
@@ -50,7 +50,9 @@ We rejected two alternatives:
 
 ## Consequences
 
-A local pass now predicts a CI pass, so part of what looked like judge noise in CI goes away. That should be settled
+Local and CI runs are now comparable, so part of what looked like judge noise in CI goes away. A local pass still
+doesn't predict a CI pass: a grader that fails some runs can pass all of them by chance (see
+[0007](0007-local-evals-run-the-ci-command.md)). That should be settled
 before deciding whether to relax `--threshold 1.0`.
 
 CI runs cost more: every run, baseline arm included, now runs on Opus. The `--max-cost-usd` ceiling in the
