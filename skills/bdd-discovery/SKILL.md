@@ -74,6 +74,8 @@ Cards:
 
 - **Use domain language, not implementation details**: the project
   glossary's terms, else the stakeholders' words.
+- **Follow with a workaround**: walk every question through
+  [`references/habit-follow-with-workaround.md`](references/habit-follow-with-workaround.md).
 
 ## Reading the Map
 
