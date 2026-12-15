@@ -273,6 +273,8 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
              claude plugin eval skills \
                --trust-plugin \
                --ablation with-without \
+               --model claude-opus-5-5 \
+               --judge-model claude-haiku-5-5 \
                --threshold 1.0 \
                --max-cost-usd 5 \
                --no-publish \
@@ -291,6 +293,7 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
    |---|---|
    | `--trust-plugin` | Answers the trust prompt. |
    | `--ablation with-without` | Adds a run without the plugin, as a baseline. |
+   | `--model`, `--judge-model` | Pin the agent and judge models, so a model rollout isn't mistaken for a plugin regression. Use the same ids in your local command. |
    | `--threshold 1.0` | Fails the run when a case scores below 1.0. 1.0 is the default; passing it keeps the gate when a CLI upgrade changes the default. |
    | `--max-cost-usd 5` | Stops the run, with exit 2, when its estimated cost reaches 5 USD. The figure is a list-price estimate, not your plan usage. Set it to a few times your suite's usual cost. |
    | `--no-publish` | Keeps the report local. Without it, the CLI publishes the report to claude.ai when the account supports it. |
@@ -396,10 +399,13 @@ checks. Check that before you depend on it.
 ## Before you rely on it
 
 - **Threshold.** Set `--threshold` to the score you need. The default 1.0 fails a run on any case below it.
-  Judges vary, so one judge vote can turn CI red. This repository passes 1.0.
-- **Models.** Pin `--model` and `--judge-model` in the eval command. The
-  [plugin-evals docs](https://code.claude.com/docs/en/plugin-evals) pin both in their CI example. This
-  repository doesn't yet, so its evals run on the default models.
+  Judges vary, so one judge vote can turn CI red. This repository gates at 1.0, and reports one grader still
+  being fixed with `arm: with-only` so it doesn't count toward the score. See
+  [Debug a flaky LLM grader]({% post_url 2026-12-15-debug-a-flaky-llm-grader %}).
+- **Models.** Pin `--model` and `--judge-model` in the eval command, as step 8 does. The
+  [plugin-evals docs](https://code.claude.com/docs/en/plugin-evals) pin both in their CI example. Without them
+  CI runs the default models, and scores can differ from your local runs. See
+  [ADR 0005]({{ site.repository }}/blob/main/docs/adr/0005-evals-pin-the-agent-and-judge-models.md).
 - **Cost.** Size `--max-cost-usd` to your suite. This workflow caps a run at 5 USD, which suits this
   repository's one case. A run that hits the cap exits 2. The figure is a list-price estimate, not your plan
   usage.
