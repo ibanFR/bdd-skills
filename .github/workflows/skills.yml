@@ -140,8 +140,10 @@ jobs:
         # Copies only each run's trace.jsonl, the agent's transcript, into the
         # report as traces/<case>-<arm>-<run>.jsonl. The rest of a kept folder
         # holds the sandbox's home and temp directories, which stay on the
-        # runner.
+        # runner. Traces are diagnostic only, so a failure here never fails
+        # the job.
         if: ${{ always() && hashFiles('eval-report/result.json') != '' }}
+        continue-on-error: true
         run: |
           mkdir -p eval-report/traces
           jq -r '.cases[] | .name as $case | .arms | to_entries[] | .key as $arm
