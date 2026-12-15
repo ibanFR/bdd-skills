@@ -109,7 +109,7 @@ and uploads a report. When the credential is missing, the eval job is skipped, a
      "private": true,
      "description": "Pins the Claude Code CLI that CI installs. Raise the version by hand, then run `npm install --package-lock-only` here to update package-lock.json.",
      "dependencies": {
-       "@anthropic-ai/claude-code": "2.1.337"
+       "@anthropic-ai/claude-code": "2.1.341"
      }
    }
    ```
@@ -411,7 +411,7 @@ checks. Check that before you depend on it.
   usage.
 - **Required checks.** Treat evals as advisory for forks. A skipped `run-evals` passes a required check, so a
   fork pull request can merge with no eval run.
-- **Version.** Keep Claude Code at v2.1.269 or later. This workflow pins 2.1.337 in the install action's `package.json`.
+- **Version.** Keep Claude Code at v2.1.269 or later. This workflow pins 2.1.341 in the install action's `package.json`.
 - **Baseline.** On this repository's runs, the no-plugin baseline fails `skill-used`. Read the score difference
   on the behaviour graders alone.
 - **Expiry.** Set a reminder about 11 months after you create the token. The docs don't say whether the sign-in
