@@ -31,7 +31,7 @@ no rule states, so it gets Rule 2.
 1.2 Workaround for Q1: **The one where the courier is on the way to the restaurant**
   - Peter's Margherita is waiting for pickup, and Sam is riding over to collect it.
   - Peter changes the delivery address to his office.
-  - The change is accepted, and Sam is sent the new address.
+  - The change is accepted.
 
 ## Rule 2: Changing the delivery address is free
 
