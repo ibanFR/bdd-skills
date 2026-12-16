@@ -62,8 +62,10 @@ The colours are the skill's traditional colours.
 
 ### Checks per card
 
-A Rule or Example passes only when it meets every check. A Question passes when it meets at least one. Story and New
-story have no check in the skill.
+The agent reads these checks before drafting each kind of card. A Rule or Example passes only when it meets every
+check. A Question passes when it meets at least one. Once the map is drafted, a fresh subagent checks every example
+against them, up to three times; rules and questions get no check after drafting. Story and New story have no check
+in the skill.
 
 | Card | Passes when | Check | Test |
 |---|---|---|---|
