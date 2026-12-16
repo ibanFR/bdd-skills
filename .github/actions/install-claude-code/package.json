@@ -2,6 +2,6 @@
   "private": true,
   "description": "Pins the Claude Code CLI that CI installs. Raise the version by hand, then run `npm install --package-lock-only` here to update package-lock.json.",
   "dependencies": {
-    "@anthropic-ai/claude-code": "2.1.337"
+    "@anthropic-ai/claude-code": "2.1.341"
   }
 }

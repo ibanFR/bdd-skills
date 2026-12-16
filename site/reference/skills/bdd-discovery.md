@@ -62,8 +62,10 @@ The colours are the skill's traditional colours.
 
 ### Checks per card
 
-A Rule or Example passes only when it meets every check. A Question passes when it meets at least one. Story and New
-story have no check in the skill.
+The agent reads these checks before drafting each kind of card. A Rule or Example passes only when it meets every
+check. A Question passes when it meets at least one. Once the map is drafted, a fresh subagent checks every example
+against them, up to three times; rules and questions get no check after drafting. Story and New story have no check
+in the skill.
 
 | Card | Passes when | Check | Test |
 |---|---|---|---|
@@ -74,9 +76,9 @@ story have no check in the skill.
 | Rule | every check | Scopes the story | Draws a line the story title leaves open |
 | Example | every check | Plain language | The team's own words. Given/When/Then belongs to formulation |
 | Example | every check | Titled | Named like a *Friends* episode. The title names the situation only |
-| Example | every check | Told in steps | Two to four short steps: the situation, the actor's action with concrete values, the outcome |
-| Example | every check | Focused on one rule | Puts one rule under the spotlight. An example illustrating several rules is split |
-| Example | every check | Concrete | Named personas, actual addresses, real states, amounts, dates |
+| Example | every check | Context, action, outcome | Three to six short steps: the state before, the event that triggers the behaviour, and the state after |
+| Example | every check | Focused on one rule | Puts one rule under the spotlight and holds only the details it needs. An example illustrating several rules is split |
+| Example | every check | Concrete | Unambiguous against its rule: actual values where the rule turns on them, such as named personas, addresses, states, amounts, dates |
 | Example | every check | About behaviour | Says "option" or "property", not "button", "dropdown" or "modal" |
 | Example | every check | Counter-examples earn their place | Edge cases that change the design are worth a card |
 | Question | at least one check | Names an unknown | A fact the story depends on that nobody in the session knows, such as "What is the carrier's parcel limit?" |
