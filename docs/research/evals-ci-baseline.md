@@ -81,8 +81,9 @@ judge votes disagreed, such as FAIL FAIL PASS.
 - The other 8 `llm` graders passed in all 3 runs. `example-concrete` and `example-plain-language` each had a single
   split vote in run 2, but both still passed.
 - Traces confirm the model: the with-arm trace records `claude-opus-5-5`
-  (`traces/bdd-discovery-plain-story-with-1.jsonl` in the artifact). The run cost 1.78 USD, against 0.9 to 1.1 USD for
-  the Sonnet runs before it.
+  (`traces/bdd-discovery-plain-story-with-1.jsonl` in the artifact). `result.json` records the judge in
+  `suite.judgeModel`: `claude-haiku-5-5` on the later runs 49302238786 and 49360802350. The run cost 1.78 USD,
+  against 0.9 to 1.1 USD for the Sonnet runs before it.
 - Commit d2dd95b changed only the workflow, ADR 0005 and `docs/agents/skills.md`, so the skill content is the same as
   at 31fdc7b. ADR 0005 reports that a local Opus run on that content passed `example-one-rule` in all 3 runs
   ([docs/adr/0005-evals-pin-the-agent-and-judge-models.md:18-20](../adr/0005-evals-pin-the-agent-and-judge-models.md)).
@@ -242,14 +243,14 @@ with a with-versus-without delta, flags high-variance evals as "possibly flaky",
 
 ## Not confirmed
 
-- **The noise floor on the pinned models.** It rests on one CI run, 48877954627. Whether `example-concrete` and
-  `example-plain-language` really stopped failing on Opus is unknown.
+- **The noise floor on the pinned models.** It rests on one CI run, 48877954627. Later Opus runs show that
+  `example-concrete` and `example-plain-language` did not stop failing: run 49302238786 (3e42afc) failed both 2–1, and
+  run 49360802350 (ef4593a) failed `example-plain-language` 2–1. Both ran before fb446a4 narrowed
+  `example-plain-language` to formulation forms, so whether either still fails after it is unknown.
 - **Why local and CI disagree on `example-one-rule`.** ADR 0005 reports 3 of 3 passes locally on Opus for the same
   skill content. CI failed it 2 of 3. I did not see that local run's result, so I can't tell whether it differed in
   settings, such as `--ablation none`, or was chance.
 - **That 0.95 will be stable.** It is a reasoned figure from 15 runs, of which only one ran on the pinned models.
-- **The judge model in CI runs.** `result.json` doesn't record the judge model. That the judge was Haiku comes from
-  the `--judge-model` flag in the workflow and the `--help` default, not from the artifacts.
 - **The meaning of `passRate` and `overallPassRate`.** These fields aren't documented. Reading them as the
   perfect-run share is inferred.
 - **The platform "define success" page and the skill-creator notes.** They were carried over from the earlier pass
