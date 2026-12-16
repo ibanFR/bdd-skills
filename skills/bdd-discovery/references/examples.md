@@ -35,9 +35,12 @@ Check every example you suggest or review against every check below:
 - **Concrete**: it leaves no room for doubt about what happens, read
   against the rule it illustrates. Where the rule turns on a detail,
   give the actual value: a named persona, a real address, state,
-  amount or date. Where it does not, an intention-revealing phrase such
-  as "a valid address" is concrete enough. A placeholder fails when two
-  people could read it differently and both nod.
+  amount or date. State it outright, even when another rule would let
+  the reader work it out: "Peter orders at 6:15pm", not "Peter orders
+  in time for it to arrive at 7pm". Where it does not, an
+  intention-revealing phrase such as "a valid address" is concrete
+  enough. A placeholder fails when two people could read it
+  differently and both nod.
 - **About behaviour**: say "option" or "property" rather than a UI noun
   ("button", "dropdown", "modal"), so the card stays about behaviour
   rather than about a screen nobody has designed yet.

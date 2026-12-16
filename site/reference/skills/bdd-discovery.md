@@ -78,7 +78,7 @@ in the skill.
 | Example | every check | Titled | Named like a *Friends* episode. The title names the situation only |
 | Example | every check | Context, action, outcome | Three to six short steps: the state before, the event that triggers the behaviour, and the state after |
 | Example | every check | Focused on one rule | Puts one rule under the spotlight and holds only the details it needs. An example illustrating several rules is split |
-| Example | every check | Concrete | Unambiguous against its rule: actual values where the rule turns on them, such as named personas, addresses, states, amounts, dates |
+| Example | every check | Concrete | Unambiguous against its rule: actual values, stated outright, where the rule turns on them, such as named personas, addresses, states, amounts, dates |
 | Example | every check | About behaviour | Says "option" or "property", not "button", "dropdown" or "modal" |
 | Example | every check | Counter-examples earn their place | Edge cases that change the design are worth a card |
 | Question | at least one check | Names an unknown | A fact the story depends on that nobody in the session knows, such as "What is the carrier's parcel limit?" |
