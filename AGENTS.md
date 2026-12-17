@@ -6,6 +6,11 @@ Behaviour-Driven Development skills for AI coding agents, packaged as a Claude C
 
 - **Skills**: editing `skills/`, `LICENSE` or `NOTICE`? Read [docs/agents/skills.md](docs/agents/skills.md).
 - **Site**: editing `site/` or `GLOSSARY.md`? Read [docs/agents/site.md](docs/agents/site.md).
+- **Agent docs**: editing `AGENTS.md`, `CLAUDE.md` or `docs/agents/`? Use the `writing-for-agents` skill.
+
+## Before you review
+
+Reviewing a diff? Apply [CODING_STANDARDS.md](CODING_STANDARDS.md).
 
 ## Agent skills
 
