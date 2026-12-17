@@ -48,8 +48,9 @@ Score changes are easier to trace to a commit, because each grader's verdict tra
 
 `llm` graders stay wherever meaning is the check, so the suite keeps paying for judge calls and keeps some judge
 noise; the rule asks authors to shrink that noise by scoping and sharpening rubrics, not by swapping in a pattern. An
-audit found no existing `llm` grader that a pattern can replace without flipping on wording, because each one judges
-example cards, which a regex can't pick out of the response.
+audit found no existing `llm` grader that a pattern can replace without flipping on wording, because each one turns
+on meaning: most judge example cards, which a regex can't pick out of the response; `card-types.md` looks for card
+types under any heading or label, and `examples-under-rules.md` judges the layout across sections.
 
 Stability is a judgement call, made per check. Two authors can disagree on whether a pattern settles a check; the
 signs in `docs/agents/skills.md` narrow that, and a before-and-after eval run settles it.
