@@ -11,28 +11,42 @@ plugin root, so `evals/` isn't loaded as a skill. Add its full name, such as `bd
 
 ## Evals
 
+Before pushing a change under `skills/`, run the evals from the repo root; done when every case passes:
+
+```sh
+claude plugin eval skills --trust-plugin --ablation with-without --model claude-opus-5-5 --judge-model claude-haiku-5-5 --threshold 1.0 --max-cost-usd 5
+```
+
+In the PR or summary, give the score difference on the behaviour graders next to the overall one: the baseline always
+fails `skill-used`, so the overall difference overstates the skill's effect.
+
+- Run the command as written: its flags, model ids included, match CI's, so a local score predicts the CI one. Change
+  it everywhere at once: here, in the header comment and skipped-evals summary of `.github/workflows/skills.yml`, and
+  in its `run-evals` job.
 - One case per scenario, in a folder named `<skill>-<scenario>/`.
-- Graders judge behaviour: a pass holds under any phrasing of the same response.
-- Run from the repo root with
-  `claude plugin eval skills --trust-plugin --ablation with-without --model claude-opus-5-5 --judge-model claude-haiku-5-5 --threshold 1.0 --max-cost-usd 5`,
-  the same evaluation flags as CI. `--trust-plugin` answers the trust prompt; `--ablation with-without` adds the
-  no-plugin baseline. See [ADR 0007](../adr/0007-local-evals-run-the-ci-command.md).
-- `--model` and `--judge-model` pin the agent and judge to the ids CI uses, so local and CI runs are comparable.
-  Without them the agent runs your own `model` setting and scores can differ. Change the command everywhere at once:
-  here, in the header comment and skipped-evals summary of `.github/workflows/skills.yml`, and in its `run-evals` job.
-  See [ADR 0005](../adr/0005-evals-pin-the-agent-and-judge-models.md).
-- A local pass still doesn't guarantee a CI pass: a grader that fails some runs can pass all of them by chance.
-- Before pushing a change under `skills/`, run the evals and check every case passes. CI runs them too, but only
-  after the push.
-- CI runs them in the `run-evals` job of `.github/workflows/skills.yml`, after `check-skills` passes, with the
-  `CLAUDE_CODE_OAUTH_TOKEN` repository secret, made with `claude setup-token`. Without the secret the job is skipped.
-  Each run uploads its HTML report as the `report.html` artifact, which opens from the run page, and the full
-  results as the `eval-report` artifact. `eval-report/traces/` holds each run's transcript, named
-  `<case>-<arm>-<run>.jsonl`, for finding out why a grader failed.
-- Set `arm: both` on each case's `skill-used` grader. Without it, a `tool_used: Skill` grader is unscored, so the case
-  passes even when the skill never fires.
-- The baseline always fails `skill-used`, so report the score difference on the behaviour graders alone next to the
-  overall one.
+- Debug a CI grader failure from the run's `eval-report` artifact: `eval-report/traces/<case>-<arm>-<run>.jsonl` holds
+  each run's transcript.
+
+### Graders
+
+Grader types, fields, targets and scoring: the
+[plugin evals reference](https://code.claude.com/docs/en/plugin-evals). Read it before writing or changing a grader.
+
+Choose each grader for a stable signal: its verdict moves when the behaviour moves, and holds still across runs,
+wordings and judge votes when the behaviour holds still. An unstable grader can pass every local run by chance and
+fail in CI.
+
+- When a pattern, a tool call or a created file settles the check: `regex`, `tool_used`, `tool_order` or
+  `file_exists`, stable by construction, as in `no-gherkin.md` and `skill-used.md`.
+- When the check turns on meaning: `llm`. Here a regex is the unstable choice, flipping with the wording while the
+  behaviour stays the same. The sign: the regex would have to tell which part of the response is an example card, or
+  list every wording of a behaviour. Whether an example is concrete, spotlights one rule, or is a workaround under any
+  label are `llm` checks.
+- Keep each `llm` grader stable: concrete PASS and FAIL conditions, scoped to the part of the response it judges, so
+  the votes agree under any phrasing of the same response.
+- Each case grades the result and the steps. The step grader is `skill-used`, with `arm: both`: a two-arm run leaves
+  a `tool_used: Skill` grader unscored without it, and the case passes even when the skill never fires.
+- Changing a grader's type changes CI scores: propose it in its own change, with an eval run before and after.
 
 ## Licence and credits
 
