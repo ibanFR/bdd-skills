@@ -45,6 +45,9 @@ your project, what it produces, and what its words mean in the [Glossary](https:
    Once the ticket passes the skill's
    [Ready for Formulation?](skills/bdd-discovery/SKILL.md#ready-for-formulation) check, relabel it `ready-for-agent`.
 
+Contributing to this repo? Install mattpocock/skills: [AGENTS.md](AGENTS.md) tells agents to use its
+`writing-for-agents` skill when they edit agent docs.
+
 ## Update
 
 From a terminal, refresh the marketplace and update the plugin, then restart Claude Code:
